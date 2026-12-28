@@ -47,69 +47,6 @@ DEMO_MUSICA = {
     "jingle-bells.wav": {"titolo": "Jingle Bells", "artista": "Carillon"},
 }
 
-SEGNAPOSTO_FOTO = [
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/foto-1.svg",
-        "titolo": "L'albero",
-        "didascalia": "La sera in cui abbiamo acceso l'albero (e discusso su dove mettere la stella).",
-        "data": "24 dicembre",
-    },
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/foto-2.svg",
-        "titolo": "Il paese illuminato",
-        "didascalia": "Le luci del paese viste dal finestrino, con il freddo sulle mani e il tuo sorriso a scaldarmi.",
-        "data": "24 dicembre",
-    },
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/foto-3.svg",
-        "titolo": "Cioccolata calda",
-        "didascalia": "Due tazze, una coperta e mille discorsi iniziati e mai finiti.",
-        "data": "25 dicembre",
-    },
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/foto-4.svg",
-        "titolo": "I regali",
-        "didascalia": "Il momento dei pacchi: sapevo già che il regalo più bello eri tu.",
-        "data": "25 dicembre",
-    },
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/foto-5.svg",
-        "titolo": "Le palline rosse",
-        "didascalia": "Abbiamo decorato tutto, anche i posti più impossibili.",
-        "data": "25 dicembre",
-    },
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/foto-6.svg",
-        "titolo": "La ghirlanda",
-        "didascalia": "Perché il nostro Natale merita una porta tutta sua.",
-        "data": "26 dicembre",
-    },
-]
-
-SEGNAPOSTO_VIDEO = [
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/video-1.svg",
-        "titolo": "Luci e risate",
-        "didascalia": "Il video che riguarderò mille volte.",
-        "data": "25 dicembre",
-    },
-    {
-        "segnaposto": True,
-        "src": "assets/segnaposto/video-2.svg",
-        "titolo": "Candele a cena",
-        "didascalia": "La cena che non volevo finisse.",
-        "data": "25 dicembre",
-    },
-]
-
-
 def titolo_da_file(nome_file):
     base = os.path.splitext(nome_file)[0]
     base = base.replace("_", " ").replace("-", " ").strip()
@@ -289,8 +226,7 @@ def aggiorna_tutto(verbose=True):
             "didascalia": v["didascalia"],
             "data": v["data"],
         })
-    if not foto_out:
-        foto_out = SEGNAPOSTO_FOTO
+    foto_out = []
 
     video_out = []
     for nome, v in video_did.items():
@@ -300,8 +236,7 @@ def aggiorna_tutto(verbose=True):
             "didascalia": v["didascalia"],
             "data": v["data"],
         })
-    if not video_out:
-        video_out = SEGNAPOSTO_VIDEO
+    video_out = []
 
     musica_out = []
     for nome, v in musica_did.items():
@@ -338,8 +273,8 @@ def aggiorna_tutto(verbose=True):
 
     if verbose:
         print("Sito aggiornato!")
-        print(f"  Foto:   {riepilogo['foto']}" + ("  (mostro i segnaposto finché non ne aggiungi)" if not foto_vere else ""))
-        print(f"  Video:  {riepilogo['video']}" + ("  (mostro i segnaposto finché non ne aggiungi)" if not video_veri else ""))
+        print(f"  Foto:   {riepilogo['foto']}")
+        print(f"  Video:  {riepilogo['video']}")
         print(f"  Musica: {riepilogo['musica']}")
         if problemi:
             print("\nFile ignorati:")

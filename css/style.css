@@ -556,6 +556,8 @@ body.con-player .hero__scorri { bottom: calc(5.8rem + env(safe-area-inset-bottom
   backdrop-filter: blur(8px);
 }
 
+.filtri[hidden], .filtro[hidden] { display: none; }
+
 .filtro {
   padding: .55rem 1.3rem;
   border: 0;
@@ -717,23 +719,6 @@ body.con-player .hero__scorri { bottom: calc(5.8rem + env(safe-area-inset-bottom
 }
 
 .etichetta-tipo .icona { width: .85em; height: .85em; }
-
-.etichetta-segnaposto {
-  position: absolute;
-  top: .6rem;
-  left: .6rem;
-  padding: .24rem .58rem;
-  border-radius: 999px;
-  background: rgba(7, 26, 21, .7);
-  border: 1px dashed rgba(248, 223, 166, .65);
-  color: #f8dfa6;
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: .58rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  backdrop-filter: blur(4px);
-}
 
 .polaroid__didascalia { padding: .85rem .3rem 0; }
 
@@ -1238,19 +1223,6 @@ body.con-player .hero__scorri { bottom: calc(5.8rem + env(safe-area-inset-bottom
   line-height: 1.55;
   color: rgba(244, 236, 220, .82);
 }
-
-.lightbox__nota {
-  margin: .85rem auto 0;
-  display: inline-block;
-  padding: .4rem .85rem;
-  border-radius: 999px;
-  border: 1px dashed rgba(248, 223, 166, .5);
-  font-family: var(--sans);
-  font-size: .74rem;
-  color: rgba(248, 223, 166, .85);
-}
-
-.lightbox__nota[hidden] { display: none; }
 
 .lightbox__chiudi {
   position: absolute;

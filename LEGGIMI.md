@@ -21,8 +21,8 @@ Si apre una finestra del Terminale (tienila aperta) e parte l'editor nel browser
 - **riordinare** i ricordi con ↑ Su / ↓ Giù e **eliminare** quelli che non vuoi (comprese le melodie di esempio);
 - mettere o togliere la neve e decidere se la musica parte al primo tocco.
 
-Premi **Salva tutto** (oppure ⌘S), poi clicca **Apri il sito ↗** per vedere il risultato.
-Finché non carichi la prima foto o il primo video, il sito mostra dei disegni segnaposto; spariscono da soli appena aggiungi i tuoi file.
+Premi **Salva e pubblica** (oppure ⌘S): le modifiche vengono salvate e inviate automaticamente online; dopo circa un minuto sono visibili al link del sito.
+Se una categoria non ha ancora foto o video, il sito semplicemente non mostra nulla in quella sezione finché non carichi i tuoi file.
 
 Per chiudere l'editor: torna nel Terminale e premi `Ctrl+C`, poi chiudi la finestra.
 
@@ -89,7 +89,7 @@ NataleInsieme/
 ├── contenuti.json              tutte le scritte
 ├── didascalie.json             titoli, didascalie e date dei media
 ├── media/foto · video · musica i tuoi file
-├── assets/                     font, favicon, disegni segnaposto
+├── assets/                     font e favicon
 ├── strumenti/                  script e editor (aggiorna.py, editor_server.py, editor.html, genera_musica.py)
 ├── Modifica il sito.command    doppio click per aprire l'editor
 └── LEGGIMI.md                  questo file

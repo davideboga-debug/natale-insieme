@@ -154,10 +154,6 @@ def stato_completo():
         "foto": lista("foto"),
         "video": lista("video"),
         "musica": lista("musica"),
-        "segnaposto": {
-            "foto": aggiorna.SEGNAPOSTO_FOTO,
-            "video": aggiorna.SEGNAPOSTO_VIDEO,
-        },
         "problemi": problemi,
         "online": stato_online(),
     }

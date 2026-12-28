@@ -60,7 +60,7 @@
   /* ------------------------------------------------------------
      GALLERIA
      ------------------------------------------------------------ */
-  const elementi = []; // { tipo, src, titolo, didascalia, data, segnaposto, nodo }
+  const elementi = []; // { tipo, src, titolo, didascalia, data, nodo }
   let listaAttiva = []; // indici visibili col filtro corrente
   let filtroCorrente = 'tutti';
 
@@ -74,7 +74,7 @@
     const media = document.createElement('div');
     media.className = 'polaroid__media';
 
-    if (el.tipo === 'foto' || el.segnaposto) {
+    if (el.tipo === 'foto') {
       const img = document.createElement('img');
       img.src = el.src;
       img.alt = el.titolo ? `${el.titolo}${el.didascalia ? ' — ' + el.didascalia : ''}` : 'Ricordo di Natale';
@@ -103,13 +103,6 @@
       tipo.className = 'etichetta-tipo';
       tipo.innerHTML = '<svg class="icona"><use href="#i-play"/></svg>Video';
       media.appendChild(tipo);
-    }
-
-    if (el.segnaposto) {
-      const seg = document.createElement('span');
-      seg.className = 'etichetta-segnaposto';
-      seg.textContent = 'segnaposto';
-      media.appendChild(seg);
     }
 
     return media;
@@ -179,7 +172,20 @@
       if (vuota) vuota.hidden = false;
     }
 
+    aggiornaFiltriVisibili();
     applicaFiltro(filtroCorrente, true);
+  }
+
+  function aggiornaFiltriVisibili() {
+    const barra = $('.filtri');
+    if (!barra) return;
+    const haFoto = elementi.some((el) => el.tipo === 'foto');
+    const haVideo = elementi.some((el) => el.tipo === 'video');
+    const bFoto = $('.filtro[data-filtro="foto"]', barra);
+    const bVideo = $('.filtro[data-filtro="video"]', barra);
+    if (bFoto) bFoto.hidden = !haFoto;
+    if (bVideo) bVideo.hidden = !haVideo;
+    barra.hidden = !(haFoto && haVideo);
   }
 
   /* rivelazione progressiva delle card */
@@ -246,7 +252,7 @@
      LIGHTBOX
      ------------------------------------------------------------ */
   const lb = {
-    root: null, media: null, data: null, titolo: null, testo: null, nota: null,
+    root: null, media: null, data: null, titolo: null, testo: null,
     chiudi: null, prec: null, succ: null,
     posizione: 0, aperto: false, ultimoFocus: null,
   };
@@ -258,7 +264,6 @@
     lb.data = $('#lb-data');
     lb.titolo = $('#lb-titolo');
     lb.testo = $('#lb-testo');
-    lb.nota = $('#lb-nota');
     lb.chiudi = $('#lb-chiudi');
     lb.prec = $('#lb-prec');
     lb.succ = $('#lb-succ');
@@ -356,7 +361,7 @@
 
     fermaVideoLightbox();
 
-    if (el.tipo === 'video' && !el.segnaposto) {
+    if (el.tipo === 'video') {
       const v = document.createElement('video');
       v.src = el.src;
       v.controls = true;
@@ -381,16 +386,6 @@
     lb.titolo.hidden = !el.titolo;
     lb.testo.textContent = el.didascalia || '';
     lb.testo.hidden = !el.didascalia;
-
-    if (el.segnaposto) {
-      lb.nota.hidden = false;
-      lb.nota.textContent = el.tipo === 'video'
-        ? 'Questo è un segnaposto: aggiungi il tuo video in media/video e lancia «python3 strumenti/aggiorna.py».'
-        : 'Questo è un segnaposto: aggiungi la tua foto in media/foto e lancia «python3 strumenti/aggiorna.py».';
-    } else {
-      lb.nota.hidden = true;
-      lb.nota.textContent = '';
-    }
 
     const sola = listaAttiva.length <= 1;
     lb.prec.disabled = sola;

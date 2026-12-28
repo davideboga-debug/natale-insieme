@@ -7,46 +7,10 @@
 window.GALLERIA = {
   "foto": [
     {
-      "segnaposto": true,
-      "src": "assets/segnaposto/foto-1.svg",
-      "titolo": "L'albero",
-      "didascalia": "La sera in cui abbiamo acceso l'albero (e discusso su dove mettere la stella).",
-      "data": "24 dicembre"
-    },
-    {
-      "segnaposto": true,
-      "src": "assets/segnaposto/foto-2.svg",
-      "titolo": "Il paese illuminato",
-      "didascalia": "Le luci del paese viste dal finestrino, con il freddo sulle mani e il tuo sorriso a scaldarmi.",
-      "data": "24 dicembre"
-    },
-    {
-      "segnaposto": true,
-      "src": "assets/segnaposto/foto-3.svg",
-      "titolo": "Cioccolata calda",
-      "didascalia": "Due tazze, una coperta e mille discorsi iniziati e mai finiti.",
-      "data": "25 dicembre"
-    },
-    {
-      "segnaposto": true,
-      "src": "assets/segnaposto/foto-4.svg",
-      "titolo": "I regali",
-      "didascalia": "Il momento dei pacchi: sapevo già che il regalo più bello eri tu.",
-      "data": "25 dicembre"
-    },
-    {
-      "segnaposto": true,
-      "src": "assets/segnaposto/foto-5.svg",
-      "titolo": "Le palline rosse",
-      "didascalia": "Abbiamo decorato tutto, anche i posti più impossibili.",
-      "data": "25 dicembre"
-    },
-    {
-      "segnaposto": true,
-      "src": "assets/segnaposto/foto-6.svg",
-      "titolo": "La ghirlanda",
-      "didascalia": "Perché il nostro Natale merita una porta tutta sua.",
-      "data": "26 dicembre"
+      "src": "media/foto/2080EA41-4C75-40B2-8294-2E783785A972.JPG",
+      "titolo": "2080EA41 4C75 40B2 8294 2E783785A972",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
