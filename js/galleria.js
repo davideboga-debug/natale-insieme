@@ -51,18 +51,10 @@ window.GALLERIA = {
   ],
   "video": [
     {
-      "segnaposto": true,
-      "src": "assets/segnaposto/video-1.svg",
-      "titolo": "Luci e risate",
-      "didascalia": "Il video che riguarderò mille volte.",
-      "data": "25 dicembre"
-    },
-    {
-      "segnaposto": true,
-      "src": "assets/segnaposto/video-2.svg",
-      "titolo": "Candele a cena",
-      "didascalia": "La cena che non volevo finisse.",
-      "data": "25 dicembre"
+      "src": "media/video/20261112_222026~3.mp4",
+      "titolo": "20261112 222026~3",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "musica": [
