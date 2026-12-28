@@ -72,11 +72,6 @@ window.GALLERIA = {
       "artista": "Adriano Celentano "
     },
     {
-      "src": "media/musica/astro-del-ciel.wav",
-      "titolo": "Astro del ciel",
-      "artista": "Carillon"
-    },
-    {
       "src": "media/musica/jingle-bells.wav",
       "titolo": "Jingle Bells",
       "artista": "Carillon"
