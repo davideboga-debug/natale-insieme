@@ -20,9 +20,9 @@ window.GALLERIA = {
     },
     {
       "src": "media/foto/5509af5c-9a19-40e3-ab7f-e4f861775b44.JPG",
-      "titolo": "5509af5c 9a19 40e3 ab7f e4f861775b44",
+      "titolo": "che carucci",
       "didascalia": "",
-      "data": ""
+      "data": "data ignota"
     },
     {
       "src": "media/foto/10645787-0c75-4e11-a5de-f41fbadfe3bb.JPG",
