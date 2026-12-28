@@ -89,6 +89,12 @@ window.GALLERIA = {
       "titolo": "20260921 225817",
       "didascalia": "",
       "data": ""
+    },
+    {
+      "src": "media/foto/20260923_181210%281%29.jpg",
+      "titolo": "20260923 181210(1)",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
