@@ -25,12 +25,6 @@ window.GALLERIA = {
       "data": "data ignota"
     },
     {
-      "src": "media/foto/10645787-0c75-4e11-a5de-f41fbadfe3bb.JPG",
-      "titolo": "10645787 0c75 4e11 a5de f41fbadfe3bb",
-      "didascalia": "",
-      "data": ""
-    },
-    {
       "src": "media/foto/20260809_205322.jpg",
       "titolo": "che tipetti",
       "didascalia": "ittepit ehc",
