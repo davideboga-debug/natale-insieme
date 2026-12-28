@@ -1,28 +1,28 @@
 {
   "nomeLui": "Davide",
-  "nomeLei": "Amore mio",
+  "nomeLei": "Laura",
   "anno": "Natale 2026",
-  "dataHero": "25 dicembre 2026",
-  "titoloScript": "Il nostro",
-  "titoloGrande": "Natale",
-  "fraseHero": "Un piccolo posto pieno di noi.",
+  "dataHero": "Buon Natale 2026",
+  "titoloScript": "Il nostri ultimi",
+  "titoloGrande": "mesi assieme",
+  "fraseHero": "Sei stupenda in tutto.",
   "lettera": {
-    "titolo": "C'era una volta il nostro Natale",
-    "testo": "Questo piccolo angolo di internet esiste solo per te. Ho raccolto qui i nostri momenti di questo Natale: le luci, i regali, le risate e tutti quegli attimi che vorrei non finissero mai. Scorri piano, alza il volume e torna qui ogni volta che vuoi rivivere questi giorni con me.",
-    "firma": "Con amore, Davide"
+    "titolo": "C'era una volta..",
+    "testo": "Questo piccolo angolo di internet esiste solo per te. \nDopo la canzone che mi hai cantato volevo fare qualcosa di simile, ma io non sono in grado per ora di farlo, ma quello che so fare è questo. dunque spero ti possa aver fatto felice.\nAlza il volume, beviti una cioccolata calda, ed esplora i nostri momenti.\nTi amo",
+    "firma": "Con amore, Davide Boga"
   },
   "galleria": {
-    "occhiello": "La nostra collezione",
+    "occhiello": "ATNM MZSZKD.",
     "titolo": "I nostri momenti",
-    "intro": "Foto, video e piccoli istanti da riguardare tutte le volte che vuoi."
+    "intro": "Foto, video e piccoli istanti da riguardare tutte le volte che vuoi....."
   },
   "dedica": {
     "occhiello": "Con tutto il mio amore",
     "titolo": "Ti amo",
     "testo": "Che questo sia solo il primo di tanti Natale insieme. Grazie per essere la persona più bella della mia vita.",
-    "firma": "Davide"
+    "firma": "Davide Boga"
   },
-  "firmaFooter": "Fatto con il cuore, solo per te",
+  "firmaFooter": "Fatto con il cuore, solo per te!!!",
   "mostraNeve": true,
   "autoplayMusica": true
 }
