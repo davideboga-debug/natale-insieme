@@ -226,7 +226,6 @@ def aggiorna_tutto(verbose=True):
             "didascalia": v["didascalia"],
             "data": v["data"],
         })
-    foto_out = []
 
     video_out = []
     for nome, v in video_did.items():
@@ -236,7 +235,6 @@ def aggiorna_tutto(verbose=True):
             "didascalia": v["didascalia"],
             "data": v["data"],
         })
-    video_out = []
 
     musica_out = []
     for nome, v in musica_did.items():
