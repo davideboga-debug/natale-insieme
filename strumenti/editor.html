@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor — Il nostro Natale</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <style>
+    :root {
+      --notte: #071a15;
+      --verde: #0f2e25;
+      --rosso: #a82a35;
+      --oro: #e6b968;
+      --oro-chiaro: #f8dfa6;
+      --crema: #f8f1e4;
+      --carta: #fbf6ec;
+      --inchiostro: #1f2a24;
+      --inchiostro-morbido: #55584f;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --script: 'Great Vibes', cursive;
+      --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--inchiostro);
+      background-color: var(--notte);
+      background-image:
+        radial-gradient(900px 600px at 12% 0%, rgba(46, 111, 86, .4), transparent 60%),
+        radial-gradient(800px 600px at 95% 20%, rgba(230, 185, 104, .12), transparent 60%),
+        radial-gradient(800px 700px at 80% 80%, rgba(168, 42, 53, .22), transparent 65%),
+        linear-gradient(180deg, #05130f 0%, #0b241d 45%, #1c0d12 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; color: inherit; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* ---------- barra superiore ---------- */
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .7rem clamp(.8rem, 3vw, 1.6rem);
+      background: rgba(8, 26, 21, .88);
+      border-bottom: 1px solid rgba(230, 185, 104, .28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--crema);
+    }
+    .barra__titolo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .barra__titolo img { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+    .barra__titolo strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.2rem;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .barra__titolo small {
+      display: block;
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--oro);
+    }
+    .barra__stato {
+      font-size: .74rem;
+      color: rgba(248, 241, 228, .65);
+      white-space: nowrap;
+    }
+    .barra__stato.sporco { color: var(--oro-chiaro); }
+    .barra__azioni { display: flex; align-items: center; gap: .55rem; flex: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      padding: .68rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: .55; cursor: wait; }
+    .btn--oro {
+      color: #241a0b;
+      background: linear-gradient(180deg, #fbe5b0, #e2b25e 65%, #c9963f);
+      box-shadow: 0 8px 22px -8px rgba(230, 185, 104, .7), inset 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .btn--oro:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn--fantasma {
+      color: var(--oro-chiaro);
+      background: rgba(255, 255, 255, .04);
+      border-color: rgba(230, 185, 104, .45);
+    }
+    .btn--fantasma:hover { background: rgba(230, 185, 104, .15); }
+    .btn--piccolo { padding: .45rem .75rem; font-size: .72rem; border-radius: 10px; }
+    .btn--pericolo {
+      color: #7c1d25;
+      background: rgba(168, 42, 53, .1);
+      border-color: rgba(168, 42, 53, .35);
+    }
+    .btn--pericolo:hover { background: rgba(168, 42, 53, .18); }
+    .btn--neutro {
+      color: #33413a;
+      background: #fff;
+      border-color: rgba(31, 42, 36, .2);
+    }
+    .btn--neutro:hover:not(:disabled) { background: #f4ecdb; }
+
+    /* ---------- contenuto ---------- */
+    .contenitore {
+      width: min(1020px, 100%);
+      margin: 0 auto;
+      padding: clamp(1.2rem, 4vw, 2.6rem) clamp(.8rem, 3vw, 1.6rem) 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .introduzione {
+      color: rgba(248, 241, 228, .86);
+      text-align: center;
+      padding: .4rem 1rem 0;
+    }
+    .introduzione h1 {
+      margin: 0 0 .35rem;
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      line-height: 1.1;
+      background: linear-gradient(180deg, #fff3d6, #f0cc88 55%, #cf9c4b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 .15em .08em;
+    }
+    .introduzione p { margin: 0 auto; max-width: 62ch; font-size: .9rem; color: rgba(248, 241, 228, .78); }
+
+    .avviso {
+      border-radius: 14px;
+      padding: .8rem 1rem;
+      font-size: .84rem;
+      background: rgba(230, 185, 104, .14);
+      border: 1px solid rgba(230, 185, 104, .42);
+      color: #fbe8bf;
+    }
+    .avviso--errore { background: rgba(209, 73, 82, .18); border-color: rgba(209, 73, 82, .55); color: #ffd9dc; }
+    .avviso[hidden] { display: none; }
+
+    .pannello {
+      background:
+        radial-gradient(120% 80% at 50% 0%, #fffaf0 0%, transparent 55%),
+        linear-gradient(180deg, #fbf6ec 0%, #f3e8d4 100%);
+      border-radius: 16px;
+      padding: clamp(1.15rem, 3.5vw, 2rem);
+      box-shadow: 0 28px 60px -30px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(184, 138, 68, .35);
+    }
+    .pannello__testata { margin-bottom: 1.1rem; }
+    .pannello__testata h2 {
+      margin: 0 0 .25rem;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+      color: #8f2631;
+      line-height: 1.15;
+    }
+    .pannello__testata p { margin: 0; font-size: .85rem; color: var(--inchiostro-morbido); max-width: 70ch; }
+
+    .griglia-campi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .9rem 1rem;
+    }
+    .campo { display: flex; flex-direction: column; gap: .32rem; min-width: 0; }
+    .campo--largo { grid-column: 1 / -1; }
+    .campo label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #6d5a3e;
+    }
+    .campo input[type="text"],
+    .campo textarea {
+      width: 100%;
+      padding: .65rem .8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 42, 36, .22);
+      background: #fffdf8;
+      font-size: .93rem;
+      color: var(--inchiostro);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .campo textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+    .campo input[type="text"]:focus,
+    .campo textarea:focus {
+      outline: none;
+      border-color: #b98a3e;
+      box-shadow: 0 0 0 3px rgba(230, 185, 104, .28);
+    }
+    .campo small { font-size: .74rem; color: #817664; }
+
+    .interruttori { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; margin-top: .9rem; }
+    .interruttore {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .88rem;
+      font-weight: 600;
+      color: #33413a;
+      cursor: pointer;
+    }
+    .interruttore input { width: 18px; height: 18px; accent-color: #a82a35; }
+
+    /* ---------- caricamento file ---------- */
+    .zona {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .3rem;
+      text-align: center;
+      padding: 1.3rem 1rem;
+      margin-bottom: 1.1rem;
+      border-radius: 14px;
+      border: 2px dashed rgba(184, 138, 68, .55);
+      background: rgba(230, 185, 104, .1);
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .zona:hover, .zona.sopra { background: rgba(230, 185, 104, .24); border-color: #b98a3e; }
+    .zona.caricando { opacity: .6; pointer-events: none; }
+    .zona input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .zona strong { font-size: .9rem; color: #5e4521; }
+    .zona span { font-size: .78rem; color: #7a6b52; }
+    .zona__icona {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(180deg, #fbe5b0, #e2b25e);
+      color: #3c2c0f; font-size: 1.3rem; font-weight: 700; line-height: 1;
+      box-shadow: 0 8px 18px -8px rgba(184, 138, 68, .8);
+    }
+
+    .lista { display: flex; flex-direction: column; gap: .8rem; }
+    .voce {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: .9rem;
+      align-items: start;
+      padding: .7rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .62);
+      border: 1px solid rgba(184, 138, 68, .28);
+    }
+    .voce + .voce { margin-top: 0; }
+    .voce__miniatura {
+      width: 96px; height: 96px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #10241e;
+      display: grid; place-items: center;
+      color: var(--oro-chiaro);
+      font-size: 1.8rem;
+    }
+    .voce__miniatura img, .voce__miniatura video { width: 100%; height: 100%; object-fit: cover; }
+    .voce__campi { display: flex; flex-direction: column; gap: .55rem; min-width: 0; }
+    .voce__riga { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: .55rem; }
+    .voce__nome {
+      font-size: .7rem; color: #817664; word-break: break-all;
+      display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
+    }
+    .voce__nome code { font-family: ui-monospace, Menlo, monospace; font-size: .68rem; background: rgba(31, 42, 36, .07); padding: .1rem .35rem; border-radius: 5px; }
+    .voce__azioni { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-top: .1rem; }
+    .voce .campo input[type="text"], .voce .campo textarea { padding: .48rem .65rem; font-size: .86rem; border-radius: 8px; }
+    .voce .campo textarea { min-height: 60px; }
+    .voce .campo label { font-size: .6rem; }
+    .vuoto {
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .45);
+      border: 1px dashed rgba(184, 138, 68, .45);
+      font-size: .84rem;
+      color: #6f6552;
+      text-align: center;
+    }
+    .segnaposto { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(184, 138, 68, .4); }
+    .segnaposto h3 { margin: 0 0 .2rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: #6d5a3e; }
+    .segnaposto p { margin: 0 0 .7rem; font-size: .8rem; color: #7a6b52; }
+    .segnaposto__griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: .55rem; }
+    .segnaposto__voce { text-align: center; font-size: .68rem; color: #6f6552; }
+    .segnaposto__voce img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 7px; margin-bottom: .25rem; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+
+    /* ---------- toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 20px);
+      z-index: 100;
+      max-width: min(520px, calc(100% - 28px));
+      padding: .75rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(8, 26, 21, .94);
+      border: 1px solid rgba(230, 185, 104, .5);
+      color: var(--crema);
+      font-size: .84rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 18px 44px -12px rgba(0, 0, 0, .8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.visibile { opacity: 1; transform: translate(-50%, 0); }
+    .toast.errore { border-color: rgba(209, 73, 82, .8); background: rgba(58, 12, 18, .96); }
+
+    .caricamento-iniziale {
+      padding: 3rem 1rem;
+      text-align: center;
+      color: rgba(248, 241, 228, .8);
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      .barra { flex-wrap: wrap; gap: .5rem .7rem; }
+      .barra__stato { display: none; }
+      .barra__azioni { width: 100%; justify-content: flex-end; }
+      .griglia-campi { grid-template-columns: 1fr; }
+      .voce { grid-template-columns: 72px minmax(0, 1fr); gap: .65rem; }
+      .voce__miniatura { width: 72px; height: 72px; }
+      .voce__riga { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="barra">
+    <div class="barra__titolo">
+      <img src="../assets/favicon.svg" alt="">
+      <div>
+        <strong>Editor del sito</strong>
+        <small>Il nostro Natale</small>
+      </div>
+    </div>
+    <span class="barra__stato" id="stato-salvataggio">Pronto</span>
+    <div class="barra__azioni">
+      <a class="btn btn--fantasma" href="../index.html" target="_blank" rel="noopener">Apri il sito ↗</a>
+      <button type="button" class="btn btn--oro" id="btn-salva">Salva tutto</button>
+    </div>
+  </header>
+
+  <main class="contenitore" id="contenitore">
+    <div class="caricamento-iniziale" id="caricamento">Carico il tuo sito...</div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const API = '';
+    let stato = null;
+    let sporco = false;
+    let inCorso = false;
+    let timerToast = null;
+
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+    const enc = (s) => encodeURIComponent(s);
+
+    const contenitore = $('#contenitore');
+    const toastEl = $('#toast');
+    const statoEl = $('#stato-salvataggio');
+    const btnSalva = $('#btn-salva');
+
+    /* ---------------- utility ---------------- */
+    function mostraToast(testo, errore) {
+      toastEl.textContent = testo;
+      toastEl.classList.toggle('errore', !!errore);
+      toastEl.classList.add('visibile');
+      clearTimeout(timerToast);
+      timerToast = setTimeout(() => toastEl.classList.remove('visibile'), 3400);
+    }
+
+    function segnaSporco(valore) {
+      sporco = valore;
+      statoEl.textContent = sporco ? 'Modifiche non salvate' : 'Tutto salvato ✓';
+      statoEl.classList.toggle('sporco', sporco);
+    }
+
+    async function chiamaApi(percorso, opzioni) {
+      const risposta = await fetch(API + percorso, opzioni);
+      let dati = null;
+      try { dati = await risposta.json(); } catch (_) { dati = null; }
+      if (!risposta.ok) {
+        const msg = (dati && (dati.errore || dati.messaggio)) || `Errore ${risposta.status}`;
+        throw new Error(msg);
+      }
+      return dati;
+    }
+
+    function leggiPercorso(obj, percorso) {
+      return percorso.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+    }
+
+    function scriviPercorso(obj, percorso, valore) {
+      const parti = percorso.split('.');
+      let cur = obj;
+      for (let i = 0; i < parti.length - 1; i++) {
+        if (typeof cur[parti[i]] !== 'object' || cur[parti[i]] === null) cur[parti[i]] = {};
+        cur = cur[parti[i]];
+      }
+      cur[parti[parti.length - 1]] = valore;
+    }
+
+    /* ---------------- costruzione form testi ---------------- */
+    function campoTesto(id, etichetta, percorso, opzioni) {
+      opzioni = opzioni || {};
+      const valore = leggiPercorso(stato.contenuti, percorso);
+      const largo = opzioni.largo ? ' campo--largo' : '';
+      if (opzioni.multiriga) {
+        return `<div class="campo${largo}">
+          <label for="${id}">${etichetta}</label>
+          <textarea id="${id}" data-campo="${percorso}" rows="${opzioni.righe || 4}">${escaping(valore || '')}</textarea>
+          ${opzioni.aiuto ? `<small>${opzioni.aiuto}</small>` : ''}
+        </div>`;
+      }
+      return `<div class="campo${largo}">
+        <label for="${id}">${etichetta}</label>
+        <input type="text" id="${id}" data-campo="${percorso}" value="${escaping(valore || '')}">
+        ${opzioni.aiuto ? `<small>${opzioni.aiuto}</small>` : ''}
+      </div>`;
+    }
+
+    function escaping(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function htmlTesti() {
+      const c = stato.contenuti || {};
+      return `
+        <div class="introduzione">
+          <h1>Modifica il tuo sito</h1>
+          <p>Cambia tutte le scritte, carica le tue foto, i tuoi video e le tue canzoni, scrivi le didascalie e premi <strong>Salva tutto</strong>. Le modifiche vengono scritte direttamente nella cartella del sito.</p>
+        </div>
+        <div class="avviso" id="avviso-problemi" hidden></div>
+
+        <section class="pannello">
+          <div class="pannello__testata">
+            <h2>Copertina</h2>
+            <p>I nomi, la data e il titolo grande che si vedono appena si apre il sito.</p>
+          </div>
+          <div class="griglia-campi">
+            ${campoTesto('c-nomeLui', 'Il tuo nome', 'nomeLui')}
+            ${campoTesto('c-nomeLei', 'Il suo nome', 'nomeLei')}
+            ${campoTesto('c-dataHero', 'Data in alto', 'dataHero')}
+            ${campoTesto('c-anno', 'Anno (usato anche in fondo)', 'anno')}
+            ${campoTesto('c-titoloScript', 'Titolo — prima riga (corsivo)', 'titoloScript')}
+            ${campoTesto('c-titoloGrande', 'Titolo — seconda riga (maiuscolo)', 'titoloGrande')}
+            ${campoTesto('c-fraseHero', 'Frase sotto i nomi', 'fraseHero', { largo: true })}
+          </div>
+        </section>
+
+        <section class="pannello">
+          <div class="pannello__testata">
+            <h2>La lettera</h2>
+            <p>Il biglietto che compare subito dopo la copertina.</p>
+          </div>
+          <div class="griglia-campi">
+            ${campoTesto('c-lettera-titolo', 'Titolo della lettera', 'lettera.titolo', { largo: true })}
+            ${campoTesto('c-lettera-testo', 'Testo della lettera', 'lettera.testo', { largo: true, multiriga: true, righe: 5 })}
+            ${campoTesto('c-lettera-firma', 'Firma (puoi anche lasciarla vuota)', 'lettera.firma', { largo: true })}
+          </div>
+        </section>
+
+        <section class="pannello">
+          <div class="pannello__testata">
+            <h2>Titoli della galleria</h2>
+            <p>Le scritte sopra le foto e i video.</p>
+          </div>
+          <div class="griglia-campi">
+            ${campoTesto('c-galleria-occhiello', 'Scritta piccola in alto', 'galleria.occhiello')}
+            ${campoTesto('c-galleria-titolo', 'Titolo grande', 'galleria.titolo')}
+            ${campoTesto('c-galleria-intro', 'Frase di introduzione', 'galleria.intro', { largo: true })}
+          </div>
+        </section>
+
+        <section class="pannello">
+          <div class="pannello__testata">
+            <h2>La dedica finale</h2>
+            <p>L'ultima parte del sito, quella che chiude tutto.</p>
+          </div>
+          <div class="griglia-campi">
+            ${campoTesto('c-dedica-occhiello', 'Scritta piccola in alto', 'dedica.occhiello')}
+            ${campoTesto('c-dedica-titolo', 'Titolo grande (es. "Ti amo")', 'dedica.titolo')}
+            ${campoTesto('c-dedica-testo', 'Testo della dedica', 'dedica.testo', { largo: true, multiriga: true, righe: 4 })}
+            ${campoTesto('c-dedica-firma', 'Firma', 'dedica.firma')}
+            ${campoTesto('c-footer', 'Scritta in fondo alla pagina', 'firmaFooter')}
+          </div>
+          <div class="interruttori">
+            <label class="interruttore"><input type="checkbox" data-campo="mostraNeve" ${c.mostraNeve !== false ? 'checked' : ''}> Fai cadere la neve</label>
+            <label class="interruttore"><input type="checkbox" data-campo="autoplayMusica" ${c.autoplayMusica !== false ? 'checked' : ''}> La musica parte al primo tocco sulla pagina</label>
+          </div>
+        </section>
+
+        <section class="pannello" id="sezione-foto">
+          <div class="pannello__testata">
+            <h2>Foto</h2>
+            <p>Trascina qui le tue foto (JPG, PNG, WEBP, AVIF; anche HEIC da iPhone: vengono convertite in automatico). Puoi riordinarle con le frecce e scrivere titolo, didascalia e data per ognuna.</p>
+          </div>
+          <label class="zona" data-zona="foto">
+            <input type="file" accept="image/*,.heic,.heif" multiple data-input="foto">
+            <span class="zona__icona">+</span>
+            <strong>Trascina qui le foto oppure clicca per sceglierle</strong>
+            <span>Puoi selezionarne tante insieme</span>
+          </label>
+          <div class="lista" id="lista-foto"></div>
+          <div id="segnaposto-foto"></div>
+        </section>
+
+        <section class="pannello" id="sezione-video">
+          <div class="pannello__testata">
+            <h2>Video</h2>
+            <p>Trascina qui i tuoi video (MP4, MOV, WEBM). Per ognuno puoi scrivere titolo, didascalia e data.</p>
+          </div>
+          <label class="zona" data-zona="video">
+            <input type="file" accept="video/*,.mp4,.mov,.m4v,.webm" multiple data-input="video">
+            <span class="zona__icona">+</span>
+            <strong>Trascina qui i video oppure clicca per sceglierli</strong>
+            <span>MP4 · MOV · WEBM</span>
+          </label>
+          <div class="lista" id="lista-video"></div>
+          <div id="segnaposto-video"></div>
+        </section>
+
+        <section class="pannello" id="sezione-musica">
+          <div class="pannello__testata">
+            <h2>Musica</h2>
+            <p>Carica le canzoni che vuoi (MP3, M4A, WAV, OGG, FLAC). Diventano la colonna sonora del sito e si possono ascoltare in ordine con il lettore in basso. Le due melodie di esempio si possono eliminare con «Elimina».</p>
+          </div>
+          <label class="zona" data-zona="musica">
+            <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple data-input="musica">
+            <span class="zona__icona">+</span>
+            <strong>Trascina qui le canzoni oppure clicca per sceglierle</strong>
+            <span>MP3 · M4A · WAV · OGG · FLAC</span>
+          </label>
+          <div class="lista" id="lista-musica"></div>
+        </section>
+      `;
+    }
+
+    /* ---------------- liste media ---------------- */
+    function miniatura(categoria, voce) {
+      const url = `../media/${categoria}/${enc(voce.nome)}`;
+      if (categoria === 'foto') {
+        return `<img src="${url}" alt="" loading="lazy">`;
+      }
+      if (categoria === 'video') {
+        return `<video src="${url}#t=0.1" muted preload="metadata" playsinline></video>`;
+      }
+      return '♪';
+    }
+
+    function htmlVoce(categoria, voce, indice, totale) {
+      const nome = escaping(voce.nome);
+      const campi = categoria === 'musica'
+        ? `<div class="voce__riga">
+             <div class="campo"><label>Titolo</label><input type="text" data-media="${categoria}" data-nome="${nome}" data-campo-voce="titolo" value="${escaping(voce.titolo || '')}"></div>
+             <div class="campo"><label>Artista</label><input type="text" data-media="${categoria}" data-nome="${nome}" data-campo-voce="artista" value="${escaping(voce.artista || '')}"></div>
+           </div>`
+        : `<div class="voce__riga">
+             <div class="campo"><label>Titolo</label><input type="text" data-media="${categoria}" data-nome="${nome}" data-campo-voce="titolo" value="${escaping(voce.titolo || '')}"></div>
+             <div class="campo"><label>Data</label><input type="text" data-media="${categoria}" data-nome="${nome}" data-campo-voce="data" value="${escaping(voce.data || '')}" placeholder="es. 25 dicembre"></div>
+           </div>
+           <div class="campo"><label>Didascalia</label><textarea data-media="${categoria}" data-nome="${nome}" data-campo-voce="didascalia" rows="2">${escaping(voce.didascalia || '')}</textarea></div>`;
+
+      return `<article class="voce" data-voce="${categoria}" data-nome="${nome}">
+        <div class="voce__miniatura">${miniatura(categoria, voce)}</div>
+        <div class="voce__campi">
+          <div class="voce__nome"><code>${nome}</code></div>
+          ${campi}
+          <div class="voce__azioni">
+            <button type="button" class="btn btn--neutro btn--piccolo" data-azione="su" data-categoria="${categoria}" data-nome="${nome}" ${indice === 0 ? 'disabled' : ''}>↑ Su</button>
+            <button type="button" class="btn btn--neutro btn--piccolo" data-azione="giu" data-categoria="${categoria}" data-nome="${nome}" ${indice === totale - 1 ? 'disabled' : ''}>↓ Giù</button>
+            <button type="button" class="btn btn--pericolo btn--piccolo" data-azione="elimina" data-categoria="${categoria}" data-nome="${nome}">Elimina</button>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderLista(categoria) {
+      const contenitoreLista = document.getElementById(`lista-${categoria}`);
+      if (!contenitoreLista) return;
+      const voci = stato[categoria] || [];
+      if (!voci.length) {
+        const messaggi = {
+          foto: 'Ancora nessuna foto: finché non ne carichi, il sito mostra i segnaposto illustrati qui sotto.',
+          video: 'Ancora nessun video: finché non ne carichi, il sito mostra i segnaposto illustrati qui sotto.',
+          musica: 'Nessuna canzone: se lasci la lista vuota, il lettore musicale non compare nel sito.',
+        };
+        contenitoreLista.innerHTML = `<div class="vuoto">${messaggi[categoria]}</div>`;
+      } else {
+        contenitoreLista.innerHTML = voci.map((v, i) => htmlVoce(categoria, v, i, voci.length)).join('');
+      }
+
+      const boxSegna = document.getElementById(`segnaposto-${categoria}`);
+      if (boxSegna) {
+        const segna = (stato.segnaposto && stato.segnaposto[categoria]) || [];
+        if (voci.length === 0 && segna.length) {
+          boxSegna.innerHTML = `<div class="segnaposto">
+            <h3>Segnaposto attualmente mostrati nel sito</h3>
+            <p>Sono solo di esempio: appena carichi il tuo primo ${categoria === 'foto' ? 'ricordo' : 'video'}, questi spariscono da soli.</p>
+            <div class="segnaposto__griglia">
+              ${segna.map((s) => `<div class="segnaposto__voce"><img src="../${escaping(s.src)}" alt=""><div>${escaping(s.titolo)}</div></div>`).join('')}
+            </div>
+          </div>`;
+        } else {
+          boxSegna.innerHTML = '';
+        }
+      }
+    }
+
+    function aggiornaAvvisi() {
+      const avviso = $('#avviso-problemi');
+      if (!avviso) return;
+      const problemi = stato.problemi || [];
+      if (problemi.length) {
+        avviso.hidden = false;
+        avviso.innerHTML = '<strong>Attenzione:</strong><br>' + problemi.map(escaping).join('<br>');
+      } else {
+        avviso.hidden = true;
+      }
+    }
+
+    function renderTutto() {
+      contenitore.innerHTML = htmlTesti();
+      ['foto', 'video', 'musica'].forEach(renderLista);
+      aggiornaAvvisi();
+      aggiornaBottoniLista();
+    }
+
+    function aggiornaBottoniLista() {
+      ['foto', 'video', 'musica'].forEach((cat) => {
+        const voci = stato[cat] || [];
+        $$(`#lista-${cat} .voce`).forEach((nodo, i) => {
+          const nome = nodo.dataset.nome;
+          const su = nodo.querySelector('[data-azione="su"]');
+          const giu = nodo.querySelector('[data-azione="giu"]');
+          if (su) su.disabled = i === 0;
+          if (giu) giu.disabled = i === voci.length - 1;
+        });
+      });
+    }
+
+    /* ---------------- salvataggio ---------------- */
+    function costruisciPayload() {
+      const contenuti = JSON.parse(JSON.stringify(stato.contenuti || {}));
+      const classi = {
+        foto: ['titolo', 'didascalia', 'data'],
+        video: ['titolo', 'didascalia', 'data'],
+        musica: ['titolo', 'artista'],
+      };
+      const payload = { contenuti, ordini: {} };
+      ['foto', 'video', 'musica'].forEach((cat) => {
+        payload[cat] = {};
+        payload.ordini[cat] = [];
+      });
+
+      // testi generali
+      $$('[data-campo]').forEach((el) => {
+        const percorso = el.dataset.campo;
+        if (el.type === 'checkbox') scriviPercorso(contenuti, percorso, el.checked);
+        else scriviPercorso(contenuti, percorso, el.value);
+      });
+
+      // liste media (ordine e campi)
+      ['foto', 'video', 'musica'].forEach((cat) => {
+        $$(`#lista-${cat} .voce`).forEach((nodo) => {
+          const nome = nodo.dataset.nome;
+          const voce = {};
+          classi[cat].forEach((campo) => {
+            const input = nodo.querySelector(`[data-campo-voce="${campo}"]`);
+            voce[campo] = input ? input.value : '';
+          });
+          payload[cat][nome] = voce;
+          payload.ordini[cat].push(nome);
+        });
+      });
+      return payload;
+    }
+
+    async function salva(silenzioso) {
+      if (inCorso) return false;
+      inCorso = true;
+      btnSalva.disabled = true;
+      const etichettaOriginale = btnSalva.textContent;
+      btnSalva.textContent = 'Salvo...';
+      try {
+        const risposta = await chiamaApi('/api/salva', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(costruisciPayload()),
+        });
+        stato = risposta.stato;
+        renderTutto();
+        segnaSporco(false);
+        if (!silenzioso) mostraToast('Salvato! Ora apri o ricarica il sito per vedere le modifiche.');
+        return true;
+      } catch (e) {
+        mostraToast('Non è stato possibile salvare: ' + e.message, true);
+        return false;
+      } finally {
+        inCorso = false;
+        btnSalva.disabled = false;
+        btnSalva.textContent = etichettaOriginale;
+      }
+    }
+
+    async function salvaSeNecessario() {
+      if (!sporco) return true;
+      return await salva(true);
+    }
+
+    /* ---------------- upload / elimina / ordina ---------------- */
+    async function caricaFile(file, etichetta) {
+      if (!file) return;
+      try {
+        const risposta = await chiamaApi(`/api/carica?nome=${enc(file.name)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/octet-stream' },
+          body: file,
+        });
+        stato = risposta.stato;
+        renderTutto();
+        segnaSporco(false);
+        mostraToast(`${etichetta}: aggiunto «${risposta.nome}». Ricordati di scrivere titolo e didascalia e poi salva.`);
+      } catch (e) {
+        mostraToast(`«${file.name}»: ${e.message}`, true);
+      }
+    }
+
+    async function gestisciFile(fileList, categoriaZona) {
+      const file = Array.from(fileList || []);
+      if (!file.length || inCorso) return;
+      const zone = document.querySelector(`.zona[data-zona="${categoriaZona}"]`);
+      const testoZona = zone ? zone.querySelector('span:last-child') : null;
+      const testoOriginale = testoZona ? testoZona.textContent : '';
+
+      inCorso = true;
+      if (zone) zone.classList.add('caricando');
+      const ok = await salvaSeNecessario();
+      if (!ok) {
+        inCorso = false;
+        if (zone) zone.classList.remove('caricando');
+        return;
+      }
+
+      for (let i = 0; i < file.length; i++) {
+        if (testoZona) testoZona.textContent = `Caricamento ${i + 1} di ${file.length}: ${file[i].name}`;
+        await caricaFile(file[i], `File ${i + 1}/${file.length}`);
+        await new Promise((r) => setTimeout(r, 30));
+      }
+
+      if (testoZona) testoZona.textContent = testoOriginale;
+      if (zone) zone.classList.remove('caricando');
+      inCorso = false;
+    }
+
+    async function eliminaVoce(categoria, nome) {
+      if (inCorso) return;
+      const ok = window.confirm(`Vuoi davvero eliminare «${nome}»? Il file verrà cancellato dalla cartella media/${categoria}.`);
+      if (!ok) return;
+      inCorso = true;
+      const salvato = await salvaSeNecessario();
+      if (!salvato) { inCorso = false; return; }
+      try {
+        const risposta = await chiamaApi('/api/elimina', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tipo: categoria, nome }),
+        });
+        stato = risposta.stato;
+        renderTutto();
+        segnaSporco(false);
+        mostraToast(`«${nome}» eliminato.`);
+      } catch (e) {
+        mostraToast('Eliminazione non riuscita: ' + e.message, true);
+      } finally {
+        inCorso = false;
+      }
+    }
+
+    async function muoviVoce(categoria, nome, direzione) {
+      const voci = stato[categoria] || [];
+      const i = voci.findIndex((v) => v.nome === nome);
+      const j = i + direzione;
+      if (i < 0 || j < 0 || j >= voci.length) return;
+      const tmp = voci[i];
+      voci[i] = voci[j];
+      voci[j] = tmp;
+      // riordina anche i campi già digitati nel DOM
+      const nodi = $$(`#lista-${categoria} .voce`);
+      const nodo = nodi.find((n) => n.dataset.nome === nome);
+      const lista = document.getElementById(`lista-${categoria}`);
+      if (nodo && lista) {
+        if (direzione < 0) lista.insertBefore(nodo, nodi[i - 1] || null);
+        else lista.insertBefore(nodo, nodi[i + 1] ? nodi[i + 1].nextSibling : null);
+      }
+      // mantieni stato e DOM coerenti: ri-renderizza solo gli indici dei bottoni
+      aggiornaBottoniLista();
+      segnaSporco(true);
+    }
+
+    /* ---------------- eventi ---------------- */
+    function collegaEventi() {
+      contenitore.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t.matches('[data-campo], [data-campo-voce]')) segnaSporco(true);
+      });
+      contenitore.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.matches('input[type="checkbox"][data-campo]')) segnaSporco(true);
+        if (t.matches('input[data-input]')) {
+          const categoria = t.dataset.input;
+          gestisciFile(t.files, categoria);
+          t.value = '';
+        }
+      });
+      contenitore.addEventListener('click', (e) => {
+        const bottone = e.target.closest('button[data-azione]');
+        if (!bottone) return;
+        const azione = bottone.dataset.azione;
+        const categoria = bottone.dataset.categoria;
+        const nome = bottone.dataset.nome;
+        if (azione === 'elimina') eliminaVoce(categoria, nome);
+        else if (azione === 'su') muoviVoce(categoria, nome, -1);
+        else if (azione === 'giu') muoviVoce(categoria, nome, 1);
+      });
+
+      // trascinamento file sulle zone
+      document.addEventListener('dragover', (e) => {
+        const zona = e.target.closest && e.target.closest('.zona');
+        if (zona) { e.preventDefault(); zona.classList.add('sopra'); }
+      });
+      document.addEventListener('dragleave', (e) => {
+        const zona = e.target.closest && e.target.closest('.zona');
+        if (zona) zona.classList.remove('sopra');
+      });
+      document.addEventListener('drop', (e) => {
+        const zona = e.target.closest && e.target.closest('.zona');
+        if (!zona) return;
+        e.preventDefault();
+        zona.classList.remove('sopra');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          gestisciFile(e.dataTransfer.files, zona.dataset.zona);
+        }
+      });
+
+      // trascinamento anche fuori dalle zone: evita che il browser apra il file
+      ['dragover', 'drop'].forEach((ev) => {
+        window.addEventListener(ev, (e) => {
+          if (!(e.target.closest && e.target.closest('.zona'))) e.preventDefault();
+        });
+      });
+
+      btnSalva.addEventListener('click', () => salva(false));
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          salva(false);
+        }
+      });
+
+      window.addEventListener('beforeunload', (e) => {
+        if (sporco) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+    }
+
+    /* ---------------- avvio ---------------- */
+    async function avvia() {
+      try {
+        stato = await chiamaApi('/api/stato');
+        renderTutto();
+        collegaEventi();
+        segnaSporco(false);
+        statoEl.textContent = 'Pronto';
+        statoEl.classList.remove('sporco');
+        // al primo avvio l'etichetta è "Pronto" finché non ci sono modifiche
+        statoEl.dataset.pronto = '1';
+      } catch (e) {
+        contenitore.innerHTML = `<div class="avviso avviso--errore">
+          <strong>Non riesco a collegarmi all'editor.</strong><br>
+          Assicurati di aver aperto l'editor con il doppio click su <strong>«Modifica il sito.command»</strong> e non aprendo direttamente questo file.
+          <br><small>Dettaglio: ${escaping(e.message)}</small>
+        </div>`;
+      }
+    }
+
+    avvia();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Illustrazione di un albero di Natale illuminato">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#1f4a3c"/>
+      <stop offset="55%" stop-color="#0e2a22"/>
+      <stop offset="100%" stop-color="#06140f"/>
+    </radialGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe9a8" stop-opacity=".95"/>
+      <stop offset="40%" stop-color="#f5c35c" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#f5c35c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tree" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f5a45"/>
+      <stop offset="100%" stop-color="#0a241b"/>
+    </linearGradient>
+    <radialGradient id="bokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a" stop-opacity=".8"/>
+      <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <g filter="url(#blur20)" opacity=".7">
+    <circle cx="140" cy="210" r="120" fill="url(#bokeh)"/>
+    <circle cx="680" cy="300" r="140" fill="url(#bokeh)"/>
+    <circle cx="620" cy="720" r="110" fill="url(#bokeh)"/>
+  </g>
+  <ellipse cx="400" cy="900" rx="330" ry="60" fill="#04100c" opacity=".8"/>
+  <rect x="378" y="820" width="44" height="90" rx="8" fill="#5a3a22"/>
+  <path d="M400 250 L560 500 L240 500 Z" fill="url(#tree)"/>
+  <path d="M400 390 L610 670 L190 670 Z" fill="url(#tree)"/>
+  <path d="M400 540 L660 840 L140 840 Z" fill="url(#tree)"/>
+  <path d="M400 250 L560 500 M400 390 L610 670 M400 540 L660 840" stroke="#2c7a5e" stroke-opacity=".35" stroke-width="3" fill="none"/>
+  <circle cx="400" cy="250" r="110" fill="url(#starGlow)"/>
+  <path d="M400 185 L412 228 L458 228 L421 254 L435 298 L400 271 L365 298 L379 254 L342 228 L388 228 Z" fill="#ffe08a"/>
+  <g filter="url(#blur8)" opacity=".9">
+    <circle cx="400" cy="250" r="26" fill="#ffd772"/>
+  </g>
+  <g fill="#ffd98a">
+    <circle cx="360" cy="360" r="7"/><circle cx="450" cy="410" r="6"/>
+    <circle cx="330" cy="470" r="8"/><circle cx="490" cy="520" r="7"/>
+    <circle cx="300" cy="610" r="7"/><circle cx="520" cy="640" r="8"/>
+    <circle cx="370" cy="690" r="6"/><circle cx="560" cy="770" r="7"/>
+    <circle cx="250" cy="760" r="8"/><circle cx="440" cy="790" r="6"/>
+  </g>
+  <g fill="#b8323f">
+    <circle cx="420" cy="470" r="12"/><circle cx="350" cy="640" r="13"/>
+    <circle cx="470" cy="720" r="12"/><circle cx="300" cy="800" r="11"/>
+  </g>
+  <g fill="#f6efe0" opacity=".9">
+    <circle cx="90" cy="120" r="3"/><circle cx="160" cy="60" r="2"/><circle cx="690" cy="110" r="3"/>
+    <circle cx="730" cy="220" r="2"/><circle cx="80" cy="420" r="2"/><circle cx="720" cy="500" r="3"/>
+    <circle cx="120" cy="640" r="2"/><circle cx="680" cy="860" r="2"/><circle cx="60" cy="860" r="3"/>
+  </g>
+</svg>

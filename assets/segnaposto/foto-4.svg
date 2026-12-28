@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Illustrazione di pacchetti regalo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#173f33"/>
+      <stop offset="100%" stop-color="#081c16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffd98a" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boxA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c13a44"/>
+      <stop offset="100%" stop-color="#7c1f28"/>
+    </linearGradient>
+    <linearGradient id="boxB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e6c07a"/>
+      <stop offset="100%" stop-color="#b88a44"/>
+    </linearGradient>
+    <linearGradient id="boxC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f6e56"/>
+      <stop offset="100%" stop-color="#184233"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <ellipse cx="400" cy="880" rx="360" ry="70" fill="#04100c" opacity=".75"/>
+  <!-- scatola grande -->
+  <rect x="120" y="600" width="330" height="250" rx="10" fill="url(#boxA)"/>
+  <rect x="105" y="560" width="360" height="70" rx="10" fill="#a52a34"/>
+  <rect x="262" y="560" width="46" height="290" fill="#f0cf8b"/>
+  <path d="M285 560 q-70 -70 -100 -30 q-20 34 30 44 q40 8 70 -14z" fill="#f0cf8b"/>
+  <path d="M285 560 q70 -70 100 -30 q20 34 -30 44 q-40 8 -70 -14z" fill="#f0cf8b"/>
+  <!-- scatola oro -->
+  <rect x="440" y="650" width="250" height="200" rx="10" fill="url(#boxB)"/>
+  <rect x="425" y="615" width="280" height="60" rx="10" fill="#d9b269"/>
+  <rect x="548" y="615" width="34" height="235" fill="#8f2029"/>
+  <path d="M565 615 q-50 -56 -76 -22 q-14 26 24 34 q30 6 52 -12z" fill="#8f2029"/>
+  <path d="M565 615 q50 -56 76 -22 q14 26 -24 34 q-30 6 -52 -12z" fill="#8f2029"/>
+  <!-- scatola verde sopra -->
+  <rect x="300" y="420" width="200" height="150" rx="10" fill="url(#boxC)"/>
+  <rect x="288" y="392" width="224" height="48" rx="8" fill="#3a7d63"/>
+  <rect x="385" y="392" width="28" height="178" fill="#f0cf8b"/>
+  <path d="M399 392 q-44 -50 -66 -20 q-12 22 20 30 q24 6 46 -10z" fill="#f0cf8b"/>
+  <path d="M399 392 q44 -50 66 -20 q12 22 -20 30 q-24 6 -46 -10z" fill="#f0cf8b"/>
+  <!-- stelline -->
+  <g fill="#ffe3a1">
+    <path d="M130 300 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8 l20 -8z" opacity=".9"/>
+    <path d="M650 340 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6z" opacity=".8"/>
+    <path d="M580 200 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" opacity=".7"/>
+    <circle cx="230" cy="180" r="4" opacity=".8"/>
+    <circle cx="460" cy="260" r="3" opacity=".7"/>
+    <circle cx="700" cy="520" r="4" opacity=".6"/>
+    <circle cx="90" cy="500" r="3" opacity=".6"/>
+    <circle cx="360" cy="120" r="3" opacity=".7"/>
+  </g>
+</svg>
