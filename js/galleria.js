@@ -175,12 +175,6 @@ window.GALLERIA = {
       "data": "22/11/26"
     },
     {
-      "src": "media/foto/20261128_140514%20%282%29.jpg",
-      "titolo": "20261128 140514 (2)",
-      "didascalia": "",
-      "data": ""
-    },
-    {
       "src": "media/foto/20261208_131201.jpg",
       "titolo": "più bella te o san Luca?",
       "didascalia": "100 volte te, farei da qui a bologna a piedi per dimostrarti quanto ci tengo",
