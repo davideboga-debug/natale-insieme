@@ -241,6 +241,12 @@ window.GALLERIA = {
       "titolo": "tutto è stupendo con te",
       "didascalia": "bei ricordi",
       "data": "1/10/26"
+    },
+    {
+      "src": "media/video/f781fdd6-5985-4b6d-a48b-9f98063c61b2.mp4",
+      "titolo": "F781fdd6 5985 4b6d a48b 9f98063c61b2",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "musica": [
