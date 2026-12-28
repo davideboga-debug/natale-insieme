@@ -58,9 +58,9 @@ window.GALLERIA = {
     },
     {
       "src": "media/video/20261001_222553.mp4",
-      "titolo": "20261001 222553",
-      "didascalia": "",
-      "data": ""
+      "titolo": "tutto è stupendo con te",
+      "didascalia": "bei ricordi",
+      "data": "1/10/26"
     }
   ],
   "musica": [
