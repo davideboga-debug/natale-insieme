@@ -226,8 +226,8 @@ window.GALLERIA = {
     },
     {
       "src": "media/musica/Dean%20Martin%20-%20Let%20It%20Snow%21%20Let%20It%20Snow%21%20Let%20It%20Snow%21.m4a",
-      "titolo": "Dean Martin Let It Snow! Let It Snow! Let It Snow!",
-      "artista": ""
+      "titolo": "Let It Snow! Let It Snow! Let It Snow!",
+      "artista": "Dean Martin "
     }
   ]
 };
