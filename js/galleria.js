@@ -10,13 +10,13 @@ window.GALLERIA = {
       "src": "media/foto/2080EA41-4C75-40B2-8294-2E783785A972.JPG",
       "titolo": "prontooo",
       "didascalia": "che ci fumavamo?",
-      "data": "27/09/26"
+      "data": "27/08/26"
     },
     {
       "src": "media/foto/3513bd66-a28e-47b7-a08a-c69776e0fb68.JPG",
       "titolo": "noi 2 al ritorno di devit",
       "didascalia": "DOBBIAMO ANCORA ASSAGGIARE I DOLCI CHE CI HA PORTATOOO",
-      "data": "30/09/26"
+      "data": "30/08/26"
     },
     {
       "src": "media/foto/5509af5c-9a19-40e3-ab7f-e4f861775b44.JPG",
@@ -32,81 +32,81 @@ window.GALLERIA = {
     },
     {
       "src": "media/foto/20260809_205322.jpg",
-      "titolo": "20260809 205322",
-      "didascalia": "",
-      "data": ""
+      "titolo": "che tipetti",
+      "didascalia": "ittepit ehc",
+      "data": "09/08/26"
     },
     {
       "src": "media/foto/20260825_165609.jpg",
-      "titolo": "20260825 165609",
-      "didascalia": "",
-      "data": ""
+      "titolo": "Sociopatici ",
+      "didascalia": "Ci vedrei bene in una locandina con scritto WANTED",
+      "data": "25/08/26"
     },
     {
       "src": "media/foto/52FEB813-B925-4458-A380-CC9095D97C49_1_105_c.jpeg",
-      "titolo": "52FEB813 B925 4458 A380 CC9095D97C49 1 105 c",
-      "didascalia": "",
-      "data": ""
+      "titolo": "dove ti ho chiesto di fidanzarci",
+      "didascalia": "(e sul momento ho ricevuto un no, ma questo non diciamolo in giro)",
+      "data": "come dimenticarmi questa data.."
     },
     {
       "src": "media/foto/20260806_070347%281%29.jpg",
-      "titolo": "20260806 070347(1)",
-      "didascalia": "",
-      "data": ""
+      "titolo": "Lauraaa finisci di fare la cacca, voglio dormire ",
+      "didascalia": "stella mi teneva compagnia almeno\n(che ricordi, la nostra prima dormita assieme)",
+      "data": "06/08/26"
     },
     {
       "src": "media/foto/10645787-0c75-4e11-a5de-f41fbadfe3bb%20%282%29.jpg",
-      "titolo": "10645787 0c75 4e11 a5de f41fbadfe3bb (2)",
-      "didascalia": "",
-      "data": ""
+      "titolo": "chi è più bella?",
+      "didascalia": "è come scegliere tra l'amore mio e l'altro amore mio",
+      "data": "data ignota"
     },
     {
       "src": "media/foto/20260826_235735.jpg",
-      "titolo": "20260826 235735",
-      "didascalia": "",
-      "data": ""
+      "titolo": "alex e l'elo che quasi vomitano, che fichette che sono rispetto a noi",
+      "didascalia": "noi non abbiamo vomitato, ma forse ci sono andato vicino",
+      "data": "26/08/26"
     },
     {
       "src": "media/foto/20260901_003122.jpg",
-      "titolo": "20260901 003122",
-      "didascalia": "",
-      "data": ""
+      "titolo": "haahhaha",
+      "didascalia": "ci sei cascata come un pesciolino.. anzi no, una carpetta <3<3",
+      "data": "01/09/26"
     },
     {
       "src": "media/foto/20260902_184245.jpg",
-      "titolo": "20260902 184245",
-      "didascalia": "",
-      "data": ""
+      "titolo": "se il sole bacia i belli?",
+      "didascalia": " ti bacia tutta, e ti bacio anche io",
+      "data": "02/09/26"
     },
     {
       "src": "media/foto/20260906_123043.jpg",
-      "titolo": "20260906 123043",
-      "didascalia": "",
-      "data": ""
+      "titolo": "non essere gelosa..",
+      "didascalia": "te sei l'unica pazza psicopatica con cui mi bacio!!!",
+      "data": "06/09/26"
     },
     {
       "src": "media/foto/20260921_225817.jpg",
-      "titolo": "20260921 225817",
-      "didascalia": "",
-      "data": ""
+      "titolo": "la classe non è acqua",
+      "didascalia": "hai un modo unico di muoverti, altro che elena, tura è un pesce",
+      "data": "21/09/26"
     },
     {
       "src": "media/foto/20260923_181210%281%29.jpg",
-      "titolo": "20260923 181210(1)",
+      "titolo": "la mia bellissima modella",
       "didascalia": "",
-      "data": ""
+      "data": "23/09/26"
     },
     {
       "src": "media/foto/20260923_181231%281%29.jpg",
-      "titolo": "20260923 181231(1)",
+      "titolo": "che dire, sei stupenda",
       "didascalia": "",
-      "data": ""
+      "data": "23/09/26"
     },
     {
       "src": "media/foto/20260925_181834.jpg",
-      "titolo": "20260925 181834",
-      "didascalia": "",
-      "data": ""
+      "titolo": "AGLIAAA",
+      "didascalia": "Che cavolo di male alla schiena, non pensavo che fare l'amore fosse così doloroso hahah (mi è piaciuto)\nCit dolore piacevole",
+      "data": "25/09/26"
     },
     {
       "src": "media/foto/20260927_150032.jpg",
