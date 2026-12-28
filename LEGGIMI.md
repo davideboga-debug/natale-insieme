@@ -56,31 +56,25 @@ che rigenera `js/contenuti.js` e `js/galleria.js`. Poi ricarica `index.html`.
 - I nomi dei file possono contenere spazi e accenti.
 - Le due melodie iniziali (`astro-del-ciel.wav`, `jingle-bells.wav`) sono generate da `strumenti/genera_musica.py`: puoi eliminarle dall'editor e mettere le tue canzoni.
 
-## 4. Pubblicare online (facoltativo)
+## 4. Il sito online
 
-Il sito è statico (solo HTML/CSS/JS): va benissimo su GitHub Pages, Netlify, Vercel o Cloudflare Pages.
+Il sito è già pubblicato su GitHub Pages:
 
-### GitHub Pages (se hai un account GitHub)
+**https://davideboga-debug.github.io/natale-insieme/**
 
-Crea un nuovo repository (es. `natale-insieme`), carica il contenuto di questa cartella nella radice del repository e in *Settings → Pages* scegli il branch `main`, cartella `/ (root)`. Dopo qualche minuto il sito sarà su:
+Repository: <https://github.com/davideboga-debug/natale-insieme>
 
-```
-https://<tuo-utente>.github.io/natale-insieme/
-```
-
-Dalla riga di comando:
+Dopo aver modificato il sito (con l'editor o a mano), per aggiornare la versione online basta aprire il Terminale nella cartella del sito ed eseguire:
 
 ```bash
-git init -b main
-git add .
-git commit -m "Il nostro Natale"
-git remote add origin https://github.com/<tuo-utente>/natale-insieme.git
-git push -u origin main
+git add -A
+git commit -m "Aggiorno il sito"
+git push
 ```
 
-### Netlify Drop
+Dopo un minuto circa le modifiche saranno visibili al link qui sopra. Se aggiungi foto/video molto pesanti, ricorda che GitHub accetta file fino a 100 MB ciascuno.
 
-Vai su <https://app.netlify.com/drop> e trascina questa cartella nella pagina: ottieni subito un link (gratuito, serve un account per mantenerlo online).
+> Il sito ha `robots.txt` e il tag `noindex`: i motori di ricerca non lo indicizzano, così resta un posto privato raggiungibile solo da chi ha il link. Il repository è pubblico perché GitHub Pages gratuito lo richiede: chiunque conosca il repository può vedere i file.
 
 ## 5. Struttura del progetto
 
