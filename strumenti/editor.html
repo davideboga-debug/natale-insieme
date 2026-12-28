@@ -372,8 +372,9 @@
     </div>
     <span class="barra__stato" id="stato-salvataggio">Pronto</span>
     <div class="barra__azioni">
-      <a class="btn btn--fantasma" href="../index.html" target="_blank" rel="noopener">Apri il sito ↗</a>
-      <button type="button" class="btn btn--oro" id="btn-salva">Salva tutto</button>
+      <a class="btn btn--fantasma" href="../index.html" target="_blank" rel="noopener">Apri anteprima ↗</a>
+      <a class="btn btn--fantasma" href="https://davideboga-debug.github.io/natale-insieme/" target="_blank" rel="noopener">Vedi online ↗</a>
+      <button type="button" class="btn btn--oro" id="btn-salva">Salva e pubblica</button>
     </div>
   </header>
 
@@ -415,6 +416,29 @@
       sporco = valore;
       statoEl.textContent = sporco ? 'Modifiche non salvate' : 'Tutto salvato ✓';
       statoEl.classList.toggle('sporco', sporco);
+    }
+
+    function mostraStatoOnline(pubblicazione) {
+      if (pubblicazione) {
+        if (pubblicazione.ok) {
+          statoEl.textContent = 'Salvato e online ✓';
+          statoEl.classList.remove('sporco');
+        } else {
+          statoEl.textContent = 'Salvato in locale — online non aggiornato';
+          statoEl.classList.add('sporco');
+        }
+        return;
+      }
+      const online = stato && stato.online;
+      if (online && online.configurato) {
+        if (online.allineato) {
+          statoEl.textContent = 'Online aggiornato ✓';
+          statoEl.classList.remove('sporco');
+        } else {
+          statoEl.textContent = 'Da pubblicare online';
+          statoEl.classList.add('sporco');
+        }
+      }
     }
 
     async function chiamaApi(percorso, opzioni) {
@@ -472,7 +496,7 @@
       return `
         <div class="introduzione">
           <h1>Modifica il tuo sito</h1>
-          <p>Cambia tutte le scritte, carica le tue foto, i tuoi video e le tue canzoni, scrivi le didascalie e premi <strong>Salva tutto</strong>. Le modifiche vengono scritte direttamente nella cartella del sito.</p>
+          <p>Cambia tutte le scritte, carica le tue foto, i tuoi video e le tue canzoni, scrivi le didascalie e premi <strong>Salva e pubblica</strong>: le modifiche vengono salvate e inviate subito online.</p>
         </div>
         <div class="avviso" id="avviso-problemi" hidden></div>
 
@@ -725,7 +749,7 @@
       inCorso = true;
       btnSalva.disabled = true;
       const etichettaOriginale = btnSalva.textContent;
-      btnSalva.textContent = 'Salvo...';
+      btnSalva.textContent = 'Salvo e pubblico...';
       try {
         const risposta = await chiamaApi('/api/salva', {
           method: 'POST',
@@ -735,7 +759,14 @@
         stato = risposta.stato;
         renderTutto();
         segnaSporco(false);
-        if (!silenzioso) mostraToast('Salvato! Ora apri o ricarica il sito per vedere le modifiche.');
+        mostraStatoOnline(risposta.pubblicazione);
+        if (!silenzioso) {
+          if (risposta.pubblicazione && !risposta.pubblicazione.ok) {
+            mostraToast('Salvato in locale, ma non online: ' + risposta.pubblicazione.messaggio, true);
+          } else {
+            mostraToast('Salvato e pubblicato online! Tra circa un minuto è visibile sul link.');
+          }
+        }
         return true;
       } catch (e) {
         mostraToast('Non è stato possibile salvare: ' + e.message, true);
@@ -792,6 +823,23 @@
         await new Promise((r) => setTimeout(r, 30));
       }
 
+      if (file.length) {
+        if (testoZona) testoZona.textContent = 'Pubblico online...';
+        try {
+          const risposta = await chiamaApi('/api/pubblica', { method: 'POST' });
+          stato = risposta.stato;
+          segnaSporco(false);
+          mostraStatoOnline(risposta.pubblicazione);
+          if (risposta.pubblicazione && !risposta.pubblicazione.ok) {
+            mostraToast('File caricati in locale, ma non online: ' + risposta.pubblicazione.messaggio, true);
+          } else {
+            mostraToast('File caricati e pubblicati online! Tra circa un minuto sono visibili sul link.');
+          }
+        } catch (e) {
+          mostraToast('File caricati in locale, ma pubblicazione non riuscita: ' + e.message, true);
+        }
+      }
+
       if (testoZona) testoZona.textContent = testoOriginale;
       if (zone) zone.classList.remove('caricando');
       inCorso = false;
@@ -813,7 +861,12 @@
         stato = risposta.stato;
         renderTutto();
         segnaSporco(false);
-        mostraToast(`«${nome}» eliminato.`);
+        mostraStatoOnline(risposta.pubblicazione);
+        if (risposta.pubblicazione && !risposta.pubblicazione.ok) {
+          mostraToast('Eliminato in locale, ma non online: ' + risposta.pubblicazione.messaggio, true);
+        } else {
+          mostraToast(`«${nome}» eliminato e sito aggiornato online.`);
+        }
       } catch (e) {
         mostraToast('Eliminazione non riuscita: ' + e.message, true);
       } finally {
@@ -918,9 +971,7 @@
         renderTutto();
         collegaEventi();
         segnaSporco(false);
-        statoEl.textContent = 'Pronto';
-        statoEl.classList.remove('sporco');
-        // al primo avvio l'etichetta è "Pronto" finché non ci sono modifiche
+        mostraStatoOnline();
         statoEl.dataset.pronto = '1';
       } catch (e) {
         contenitore.innerHTML = `<div class="avviso avviso--errore">

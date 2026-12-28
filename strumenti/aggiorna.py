@@ -14,8 +14,10 @@ Uso:
 
 Non servono librerie esterne: basta Python 3.
 """
+import hashlib
 import json
 import os
+import re
 import sys
 from urllib.parse import quote
 
@@ -223,6 +225,31 @@ def genera_contenuti_js(contenuti=None):
         f.write(";\n")
 
 
+def aggiorna_cache_busting():
+    """Aggiunge ?v=<impronta> ai file di stile/script in index.html.
+
+    Così, dopo una modifica, il browser non mostra la versione vecchia
+    presa dalla cache.
+    """
+    index_path = os.path.join(BASE_DIR, "index.html")
+    if not os.path.isfile(index_path):
+        return
+    with open(index_path, "r", encoding="utf-8") as f:
+        html = f.read()
+    nuovo = html
+    for rel in ("css/style.css", "js/app.js", "js/contenuti.js", "js/galleria.js"):
+        file_path = os.path.join(BASE_DIR, *rel.split("/"))
+        if not os.path.isfile(file_path):
+            continue
+        with open(file_path, "rb") as f:
+            versione = hashlib.sha1(f.read()).hexdigest()[:10]
+        pattern = re.compile(r'((?:src|href)=")' + re.escape(rel) + r'(?:\?v=[0-9a-f]+)?"')
+        nuovo = pattern.sub(lambda m: f'{m.group(1)}{rel}?v={versione}"', nuovo)
+    if nuovo != html:
+        with open(index_path, "w", encoding="utf-8") as f:
+            f.write(nuovo)
+
+
 def aggiorna_tutto(verbose=True):
     """Rigenera didascalie.json, js/galleria.js e js/contenuti.js."""
     os.makedirs(MEDIA_DIR, exist_ok=True)
@@ -300,6 +327,7 @@ def aggiorna_tutto(verbose=True):
         f.write(";\n")
 
     genera_contenuti_js()
+    aggiorna_cache_busting()
 
     riepilogo = {
         "foto": len(foto_vere),

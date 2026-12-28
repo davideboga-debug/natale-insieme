@@ -159,7 +159,79 @@ def stato_completo():
             "video": aggiorna.SEGNAPOSTO_VIDEO,
         },
         "problemi": problemi,
+        "online": stato_online(),
     }
+
+
+def esegui_git(*argomenti, timeout=240):
+    return subprocess.run(
+        ["git", "-C", BASE_DIR, *argomenti],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+
+
+def stato_online():
+    """Controlla se le modifiche locali sono già state inviate su GitHub."""
+    if not os.path.isdir(os.path.join(BASE_DIR, ".git")):
+        return {"configurato": False, "allineato": False, "dettaglio": "Pubblicazione automatica non configurata."}
+    try:
+        sporco = esegui_git("status", "--porcelain", timeout=15)
+        if sporco.returncode != 0:
+            return {"configurato": False, "allineato": False, "dettaglio": (sporco.stderr or "").strip()}
+        avanti = esegui_git("rev-list", "--count", "@{u}..HEAD", timeout=15)
+        da_inviare = 0
+        if avanti.returncode == 0:
+            try:
+                da_inviare = int((avanti.stdout or "0").strip() or "0")
+            except ValueError:
+                da_inviare = 0
+        allineato = not sporco.stdout.strip() and da_inviare == 0
+        return {"configurato": True, "allineato": allineato}
+    except Exception as e:  # noqa: BLE001
+        return {"configurato": False, "allineato": False, "dettaglio": str(e)}
+
+
+def pubblica_online(messaggio="Aggiorno il sito"):
+    """Salva su Git e invia le modifiche su GitHub (il sito online si aggiorna da solo)."""
+    if not os.path.isdir(os.path.join(BASE_DIR, ".git")):
+        return {"ok": False, "messaggio": "Pubblicazione automatica non configurata."}
+    if not shutil.which("git"):
+        return {"ok": False, "messaggio": "Git non è installato su questo computer."}
+    with BLOCCO:
+        try:
+            r = esegui_git("add", "-A", timeout=60)
+            if r.returncode != 0:
+                raise RuntimeError((r.stderr or r.stdout or "git add non riuscito").strip())
+
+            r = esegui_git("diff", "--cached", "--quiet", timeout=30)
+            if r.returncode == 1:
+                c = esegui_git("commit", "-m", messaggio, timeout=60)
+                if c.returncode != 0:
+                    raise RuntimeError((c.stderr or c.stdout or "git commit non riuscito").strip())
+            elif r.returncode != 0:
+                raise RuntimeError((r.stderr or r.stdout or "git diff non riuscito").strip())
+
+            a = esegui_git("rev-list", "--count", "@{u}..HEAD", timeout=15)
+            if a.returncode == 0 and (a.stdout or "").strip() == "0":
+                return {"ok": True, "messaggio": "Online era già aggiornato."}
+
+            p = esegui_git("push", "origin", "main", timeout=300)
+            if p.returncode != 0:
+                dettaglio = (p.stderr or p.stdout or "git push non riuscito").strip()
+                # messaggio più comprensibile per i problemi più comuni
+                if "rejected" in dettaglio or "non-fast-forward" in dettaglio:
+                    dettaglio = "Il sito online ha modifiche più recenti. Riprova tra poco o chiedi di riallineare il repository."
+                elif "Authentication" in dettaglio or "could not read Username" in dettaglio:
+                    dettaglio = "Accesso a GitHub non valido: esegui «gh auth login» nel Terminale."
+                raise RuntimeError(dettaglio[:500])
+            return {
+                "ok": True,
+                "messaggio": "Pubblicato online! GitHub impiega circa un minuto ad aggiornare il link.",
+            }
+        except Exception as e:  # noqa: BLE001
+            return {"ok": False, "messaggio": str(e)}
 
 
 def salva_configurazione(payload):
@@ -327,14 +399,21 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if percorso == "/api/salva":
                 payload = self.leggi_json()
-                stato = salva_configurazione(payload)
-                self.invia_json({"ok": True, "stato": stato})
+                salva_configurazione(payload)
+                pubblicazione = pubblica_online("Aggiorno i testi del sito")
+                self.invia_json({"ok": True, "pubblicazione": pubblicazione, "stato": stato_completo()})
                 return
 
             if percorso == "/api/elimina":
                 payload = self.leggi_json()
                 elimina_file(payload.get("tipo"), payload.get("nome"))
-                self.invia_json({"ok": True, "stato": stato_completo()})
+                pubblicazione = pubblica_online("Aggiorno i media del sito")
+                self.invia_json({"ok": True, "pubblicazione": pubblicazione, "stato": stato_completo()})
+                return
+
+            if percorso == "/api/pubblica":
+                pubblicazione = pubblica_online("Aggiorno i media del sito")
+                self.invia_json({"ok": True, "pubblicazione": pubblicazione, "stato": stato_completo()})
                 return
 
             if percorso == "/api/carica":
@@ -343,6 +422,11 @@ class Handler(SimpleHTTPRequestHandler):
                 lunghezza = int(self.headers.get("Content-Length") or 0)
                 if lunghezza <= 0:
                     raise ValueError("File vuoto.")
+                if lunghezza > 95 * 1024 * 1024:
+                    raise ValueError(
+                        "Il file supera 95 MB: GitHub non accetta file oltre 100 MB. "
+                        "Comprimi il video o taglia la clip in parti più brevi."
+                    )
                 destinazione = salva_upload(nome, self.rfile, lunghezza)
                 with BLOCCO:
                     aggiorna.aggiorna_tutto(verbose=False)
