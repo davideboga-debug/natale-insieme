@@ -143,6 +143,72 @@ window.GALLERIA = {
       "titolo": "20261128 140514",
       "didascalia": "",
       "data": ""
+    },
+    {
+      "src": "media/foto/20261113_155625.jpg",
+      "titolo": "20261113 155625",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261113_155627.jpg",
+      "titolo": "20261113 155627",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261122_144617.jpg",
+      "titolo": "20261122 144617",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261122_155526.jpg",
+      "titolo": "20261122 155526",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261122_162208.jpg",
+      "titolo": "20261122 162208",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261128_140514%20%282%29.jpg",
+      "titolo": "20261128 140514 (2)",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261206_181636.jpg",
+      "titolo": "20261206 181636",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261207_161754.jpg",
+      "titolo": "20261207 161754",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261207_161846%20%282%29.jpg",
+      "titolo": "20261207 161846 (2)",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261207_164630.jpg",
+      "titolo": "20261207 164630",
+      "didascalia": "",
+      "data": ""
+    },
+    {
+      "src": "media/foto/20261208_131201.jpg",
+      "titolo": "20261208 131201",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
