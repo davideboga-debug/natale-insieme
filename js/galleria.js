@@ -41,6 +41,12 @@ window.GALLERIA = {
       "titolo": "20260825 165609",
       "didascalia": "",
       "data": ""
+    },
+    {
+      "src": "media/foto/52FEB813-B925-4458-A380-CC9095D97C49_1_105_c.jpeg",
+      "titolo": "52FEB813 B925 4458 A380 CC9095D97C49 1 105 c",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
