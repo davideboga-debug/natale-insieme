@@ -53,6 +53,12 @@ window.GALLERIA = {
       "titolo": "20260806 070347(1)",
       "didascalia": "",
       "data": ""
+    },
+    {
+      "src": "media/foto/10645787-0c75-4e11-a5de-f41fbadfe3bb%20%282%29.jpg",
+      "titolo": "10645787 0c75 4e11 a5de f41fbadfe3bb (2)",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
