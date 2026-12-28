@@ -14,9 +14,9 @@ window.GALLERIA = {
     },
     {
       "src": "media/foto/3513bd66-a28e-47b7-a08a-c69776e0fb68.JPG",
-      "titolo": "3513bd66 a28e 47b7 a08a c69776e0fb68",
-      "didascalia": "",
-      "data": ""
+      "titolo": "noi 2 al ritorno di devit",
+      "didascalia": "DOBBIAMO ANCORA ASSAGGIARE I DOLCI CHE CI HA PORTATOOO",
+      "data": "30/09/26"
     }
   ],
   "video": [
