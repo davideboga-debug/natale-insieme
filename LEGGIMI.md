@@ -14,9 +14,9 @@ Doppio click su **`Modifica il sito.command`**.
 Si apre una finestra del Terminale (tienila aperta) e parte l'editor nel browser. Da lì puoi:
 
 - **cambiare tutte le scritte**: nomi, data, titolo della copertina, lettera, titoli della galleria, dedica finale, firma, scritta in fondo;
-- **caricare le tue foto**: trascinale nella sezione *Foto* (JPG, PNG, WEBP, AVIF; anche HEIC da iPhone, vengono convertite in JPG automaticamente);
-- **caricare i tuoi video**: trascinali nella sezione *Video* (MP4, MOV, WEBM);
-- **caricare le canzoni che vuoi**: trascinale nella sezione *Musica* (MP3, M4A, WAV, OGG, FLAC);
+- **caricare le tue foto**: trascinale nella sezione *Foto* (anche HEIC da iPhone): vengono ottimizzate automaticamente in JPG leggero (max 1920 px);
+- **caricare i tuoi video**: trascinali nella sezione *Video* (MP4, MOV, WEBM): vengono convertiti automaticamente in MP4 H.264 720p più leggero;
+- **caricare le canzoni che vuoi**: trascinale nella sezione *Musica* (MP3, M4A, WAV, OGG, FLAC): i file pesanti diventano M4A più leggero;
 - **scrivere titolo, didascalia e data** di ogni foto/video, e **titolo/artista** di ogni canzone;
 - **riordinare** i ricordi con ↑ Su / ↓ Giù e **eliminare** quelli che non vuoi (comprese le melodie di esempio);
 - mettere o togliere la neve e decidere se la musica parte al primo tocco.
@@ -50,9 +50,9 @@ che rigenera `js/contenuti.js` e `js/galleria.js`. Poi ricarica `index.html`.
 
 ### Formati e consigli
 
-- **Foto**: JPG, PNG, WEBP, AVIF, GIF. Le foto HEIC dell'iPhone vanno convertite in JPG (l'editor lo fa da solo su Mac; a mano puoi usare Anteprima → Esporta, o `sips -s format jpeg foto.heic --out foto.jpg`).
-- **Video**: MP4 (H.264), MOV, WEBM. I video iPhone in MOV vanno di solito bene; se un formato non parte, convertilo in MP4.
-- **Musica**: MP3, M4A, WAV, OGG, FLAC. I file WAV occupano più spazio: per pubblicare online meglio MP3 o M4A.
+- **Foto**: JPG, PNG, WEBP, AVIF, GIF, HEIC. Se le carichi dall'editor vengono ottimizzate in automatico (JPG, max 1920 px). A mano puoi usare Anteprima → Esporta, o `sips -Z 1920 -s format jpeg -s formatOptions 80 foto.heic --out foto.jpg`.
+- **Video**: MP4 (H.264), MOV, WEBM. Se li carichi dall'editor vengono convertiti in automatico in MP4 H.264 720p (molto più leggeri). I video HEVC 4K del telefono sono pesantissimi: meglio farli convertire dall'editor.
+- **Musica**: MP3, M4A, WAV, OGG, FLAC. I file WAV/FLAC caricati dall'editor diventano M4A più leggeri.
 - I nomi dei file possono contenere spazi e accenti.
 - Le due melodie iniziali (`astro-del-ciel.wav`, `jingle-bells.wav`) sono generate da `strumenti/genera_musica.py`: puoi eliminarle dall'editor e mettere le tue canzoni.
 
@@ -64,7 +64,7 @@ Il sito è già pubblicato su GitHub Pages:
 
 Repository: <https://github.com/davideboga-debug/natale-insieme>
 
-Dopo aver modificato il sito (con l'editor o a mano), per aggiornare la versione online basta aprire il Terminale nella cartella del sito ed eseguire:
+Dopo aver modificato il sito dall'editor, la pubblicazione è automatica. Se invece modifichi i file a mano, esegui `python3 strumenti/aggiorna.py` e poi:
 
 ```bash
 git add -A
