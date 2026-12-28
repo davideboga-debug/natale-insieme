@@ -206,26 +206,26 @@ window.GALLERIA = {
     },
     {
       "src": "media/foto/20261208_131201.jpg",
-      "titolo": "20261208 131201",
-      "didascalia": "",
-      "data": ""
+      "titolo": "più bella te o san Luca?",
+      "didascalia": "100 volte te, farei da qui a bologna a piedi per dimostrarti quanto ci tengo",
+      "data": "08/12/26"
     },
     {
       "src": "media/foto/20261213_164336.jpg",
-      "titolo": "20261213 164336",
-      "didascalia": "",
-      "data": ""
+      "titolo": "che sole, che posto, che donna",
+      "didascalia": "che foto..",
+      "data": "13/12/26"
     },
     {
       "src": "media/foto/20261207_164630%20%282%29.jpg",
-      "titolo": "20261207 164630 (2)",
-      "didascalia": "",
-      "data": ""
+      "titolo": "che arrampicatrice",
+      "didascalia": "mi sembravi uno stambecco",
+      "data": "07/12"
     },
     {
       "src": "media/foto/20261206_181636%20%282%29.jpg",
       "titolo": "papere, papere, papere ovunque!!!",
-      "didascalia": "Su un campo di grano, che dirvi non so\nUn dì Paperina col babbo passò\nE vide degli alti papaveri al sole brillar\nE li s'incantò\nLa papera al papero disse: \"Papà\nPappare i papaveri come si fa?\"\n\"Perché vuoi pappare i papaveri?\"\nDisse papà\nE aggiunge poi, beccando l'insalata\n\"Che cosa ci vuoi far?\nCosì è la vita!\"",
+      "didascalia": "Su un campo di grano, che dirvi non so\nUn dì Paperina col babbo passò\nE vide degli alti papaveri al sole brillar\nE li s'incantò\nLa papera al papero disse: \"Papà\nPappare i papaveri come si fa?\"\n\"Perché vuoi pappare i papaveri?\"\nDisse papà\nE aggiunge poi, beccando l'insalata\n\"Che cosa ci vuoi far?\nCosì è la vita!..\"\nlo sai che sei stupenda stupenda stupenda, e le altre sono brutte e gli altri sono scemi,\nlo sai che sei stupenda stupenda stupenda, che cosa ci vuoi far?",
       "data": "6/12/26"
     }
   ],
