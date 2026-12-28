@@ -29,6 +29,12 @@ window.GALLERIA = {
       "titolo": "10645787 0c75 4e11 a5de f41fbadfe3bb",
       "didascalia": "",
       "data": ""
+    },
+    {
+      "src": "media/foto/20260809_205322.jpg",
+      "titolo": "20260809 205322",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [

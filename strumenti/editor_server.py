@@ -96,26 +96,104 @@ def nome_unico(cartella, nome):
     return candidato
 
 
-def converti_heic(percorso_heic, cartella, base_originale):
-    """Converte HEIC in JPG usando sips (macOS)."""
+def ottimizza_foto(percorso, cartella, base_originale, ext):
+    """Riduce e converte le foto in JPG leggero (max 1920 px lato lungo)."""
+    base = base_originale.strip() or "foto"
+    # GIF animati, WEBP e AVIF sono già leggeri: si lasciano come sono
+    if ext in {".gif", ".webp", ".avif"}:
+        dest = nome_unico(cartella, base + ext)
+        shutil.move(percorso, os.path.join(cartella, dest))
+        return dest, None
     sips = shutil.which("sips")
     if not sips:
-        return None, "Le foto HEIC richiedono macOS (sips). Convertile in JPG e riprova."
-    tmp = tempfile.mkdtemp(prefix="natale_heic_")
+        if ext in HEIC_EXT:
+            return None, "Le foto HEIC richiedono macOS (sips). Convertile in JPG e riprova."
+        dest = nome_unico(cartella, base + ext)
+        shutil.move(percorso, os.path.join(cartella, dest))
+        return dest, None
+    tmp = tempfile.mkdtemp(prefix="natale_foto_")
     try:
-        base = base_originale.strip() or "foto"
-        jpg_tmp = os.path.join(tmp, "foto.jpg")
+        jpg_out = os.path.join(tmp, "foto.jpg")
         subprocess.run(
-            [sips, "-s", "format", "jpeg", "-s", "formatOptions", "90", percorso_heic, "--out", jpg_tmp],
-            check=True, capture_output=True, timeout=120,
+            [sips, "-Z", "1920", "-s", "format", "jpeg", "-s", "formatOptions", "80", percorso, "--out", jpg_out],
+            check=True, capture_output=True, timeout=180,
         )
-        if not os.path.isfile(jpg_tmp):
-            return None, "Conversione HEIC non riuscita."
-        dest = nome_unico(cartella, base + ".jpg")
-        shutil.move(jpg_tmp, os.path.join(cartella, dest))
+        if not os.path.isfile(jpg_out):
+            return None, "Ottimizzazione foto non riuscita."
+        usa_jpg = ext in HEIC_EXT or os.path.getsize(jpg_out) < os.path.getsize(percorso)
+        if usa_jpg:
+            dest = nome_unico(cartella, base + ".jpg")
+            shutil.move(jpg_out, os.path.join(cartella, dest))
+        else:
+            dest = nome_unico(cartella, base + ext)
+            shutil.move(percorso, os.path.join(cartella, dest))
         return dest, None
     except Exception as e:  # noqa: BLE001
-        return None, f"Conversione HEIC non riuscita ({e})."
+        if ext in HEIC_EXT:
+            return None, f"Conversione HEIC non riuscita ({e})."
+        dest = nome_unico(cartella, base + ext)
+        if os.path.isfile(percorso):
+            shutil.move(percorso, os.path.join(cartella, dest))
+        return dest, None
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def ottimizza_video(percorso, cartella, base_originale, ext):
+    """Converte i video in MP4 H.264 720p, molto più leggero da caricare."""
+    base = base_originale.strip() or "video"
+    avconvert = shutil.which("avconvert")
+    if not avconvert:
+        if ext in {".webm", ".ogv"}:
+            dest = nome_unico(cartella, base + ext)
+            shutil.move(percorso, os.path.join(cartella, dest))
+            return dest, None
+        return None, "Conversione video automatica non disponibile su questo computer (serve macOS)."
+    tmp = tempfile.mkdtemp(prefix="natale_video_")
+    try:
+        mp4_out = os.path.join(tmp, "video.mp4")
+        subprocess.run(
+            [avconvert, "-s", percorso, "-p", "Preset1280x720", "-o", mp4_out, "--replace"],
+            check=True, capture_output=True, timeout=900,
+        )
+        if not os.path.isfile(mp4_out) or os.path.getsize(mp4_out) == 0:
+            raise RuntimeError("conversione vuota")
+        dest = nome_unico(cartella, base + ".mp4")
+        shutil.move(mp4_out, os.path.join(cartella, dest))
+        return dest, None
+    except Exception as e:  # noqa: BLE001
+        if ext in {".webm", ".ogv"}:
+            dest = nome_unico(cartella, base + ext)
+            shutil.move(percorso, os.path.join(cartella, dest))
+            return dest, None
+        return None, f"Conversione video non riuscita ({str(e)[:140]}). Prova con un MP4/MOV."
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def ottimizza_audio(percorso, cartella, base_originale, ext):
+    """Converte i file audio pesanti (WAV, FLAC, ecc.) in M4A più leggero."""
+    base = base_originale.strip() or "canzone"
+    afconvert = shutil.which("afconvert")
+    tmp = tempfile.mkdtemp(prefix="natale_audio_")
+    try:
+        if afconvert and ext != ".m4a":
+            m4a_out = os.path.join(tmp, "brano.m4a")
+            try:
+                subprocess.run(
+                    [afconvert, "-f", "m4af", "-d", "aac", "-b", "192000", percorso, m4a_out],
+                    check=True, capture_output=True, timeout=600,
+                )
+            except Exception:  # noqa: BLE001
+                m4a_out = None
+            if m4a_out and os.path.isfile(m4a_out) and os.path.getsize(m4a_out) > 0:
+                if os.path.getsize(m4a_out) < os.path.getsize(percorso):
+                    dest = nome_unico(cartella, base + ".m4a")
+                    shutil.move(m4a_out, os.path.join(cartella, dest))
+                    return dest, None
+        dest = nome_unico(cartella, base + ext)
+        shutil.move(percorso, os.path.join(cartella, dest))
+        return dest, None
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -316,14 +394,14 @@ def salva_upload(nome_originale, flusso, lunghezza):
         cartella = os.path.join(MEDIA_DIR, categoria)
         os.makedirs(cartella, exist_ok=True)
 
-        if ext in HEIC_EXT:
-            dest, errore = converti_heic(tmp_file, cartella, radice)
-            if errore:
-                raise ValueError(errore)
+        if categoria == "foto":
+            dest, errore = ottimizza_foto(tmp_file, cartella, radice, ext)
+        elif categoria == "video":
+            dest, errore = ottimizza_video(tmp_file, cartella, radice, ext)
         else:
-            with BLOCCO:
-                dest = nome_unico(cartella, nome)
-                shutil.move(tmp_file, os.path.join(cartella, dest))
+            dest, errore = ottimizza_audio(tmp_file, cartella, radice, ext)
+        if errore:
+            raise ValueError(errore)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 

@@ -554,7 +554,7 @@
         <section class="pannello" id="sezione-foto">
           <div class="pannello__testata">
             <h2>Foto</h2>
-            <p>Trascina qui le tue foto (JPG, PNG, WEBP, AVIF; anche HEIC da iPhone: vengono convertite in automatico). Puoi riordinarle con le frecce e scrivere titolo, didascalia e data per ognuna.</p>
+            <p>Trascina qui le tue foto (anche HEIC da iPhone): vengono ottimizzate automaticamente in JPG leggero (max 1920 px). Puoi riordinarle con le frecce e scrivere titolo, didascalia e data per ognuna.</p>
           </div>
           <label class="zona" data-zona="foto">
             <input type="file" accept="image/*,.heic,.heif" multiple data-input="foto">
@@ -568,7 +568,7 @@
         <section class="pannello" id="sezione-video">
           <div class="pannello__testata">
             <h2>Video</h2>
-            <p>Trascina qui i tuoi video (MP4, MOV, WEBM). Per ognuno puoi scrivere titolo, didascalia e data.</p>
+            <p>Trascina qui i tuoi video (MP4, MOV, WEBM): vengono convertiti automaticamente in MP4 H.264 720p, molto più leggero da caricare. Per ognuno puoi scrivere titolo, didascalia e data.</p>
           </div>
           <label class="zona" data-zona="video">
             <input type="file" accept="video/*,.mp4,.mov,.m4v,.webm" multiple data-input="video">
@@ -582,7 +582,7 @@
         <section class="pannello" id="sezione-musica">
           <div class="pannello__testata">
             <h2>Musica</h2>
-            <p>Carica le canzoni che vuoi (MP3, M4A, WAV, OGG, FLAC). Diventano la colonna sonora del sito e si possono ascoltare in ordine con il lettore in basso. Le due melodie di esempio si possono eliminare con «Elimina».</p>
+            <p>Carica le canzoni che vuoi (MP3, M4A, WAV, OGG, FLAC): i file pesanti (WAV, FLAC, ecc.) vengono convertiti automaticamente in M4A più leggero. Le canzoni diventano la colonna sonora del sito e si ascoltano in ordine con il lettore in basso. I brani di esempio si possono eliminare con «Elimina».</p>
           </div>
           <label class="zona" data-zona="musica">
             <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple data-input="musica">
@@ -808,7 +808,7 @@
           if (risposta.pubblicazione && !risposta.pubblicazione.ok) {
             mostraToast('File caricati in locale, ma non online: ' + risposta.pubblicazione.messaggio, true);
           } else {
-            mostraToast('File caricati e pubblicati online! Tra circa un minuto sono visibili sul link.');
+            mostraToast('File caricati, ottimizzati e pubblicati online! Tra circa un minuto sono visibili sul link.');
           }
         } catch (e) {
           mostraToast('File caricati in locale, ma pubblicazione non riuscita: ' + e.message, true);
