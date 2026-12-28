@@ -224,9 +224,9 @@ window.GALLERIA = {
     },
     {
       "src": "media/foto/20261206_181636%20%282%29.jpg",
-      "titolo": "20261206 181636 (2)",
-      "didascalia": "",
-      "data": ""
+      "titolo": "papere, papere, papere ovunque!!!",
+      "didascalia": "Su un campo di grano, che dirvi non so\nUn dì Paperina col babbo passò\nE vide degli alti papaveri al sole brillar\nE li s'incantò\nLa papera al papero disse: \"Papà\nPappare i papaveri come si fa?\"\n\"Perché vuoi pappare i papaveri?\"\nDisse papà\nE aggiunge poi, beccando l'insalata\n\"Che cosa ci vuoi far?\nCosì è la vita!\"",
+      "data": "6/12/26"
     }
   ],
   "video": [
@@ -244,9 +244,9 @@ window.GALLERIA = {
     },
     {
       "src": "media/video/f781fdd6-5985-4b6d-a48b-9f98063c61b2.mp4",
-      "titolo": "F781fdd6 5985 4b6d a48b 9f98063c61b2",
-      "didascalia": "",
-      "data": ""
+      "titolo": "aiiaa che male",
+      "didascalia": "se non ci fossi tu a tirarmi su ogni volta..",
+      "data": "??"
     }
   ],
   "musica": [
