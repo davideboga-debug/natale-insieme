@@ -52,9 +52,9 @@ window.GALLERIA = {
   "video": [
     {
       "src": "media/video/20261112_222026~3.mp4",
-      "titolo": "20261112 222026~3",
-      "didascalia": "",
-      "data": ""
+      "titolo": "Ho amato condividere questo ricordo con te",
+      "didascalia": "FRANCIA A CASAAAA A LE MASOINN",
+      "data": "12/11/2026"
     }
   ],
   "musica": [
