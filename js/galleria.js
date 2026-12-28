@@ -216,13 +216,13 @@ window.GALLERIA = {
   "musica": [
     {
       "src": "media/musica/Adriano%20Celentano%20-%20L%E2%80%99emozione%20non%20ha%20voce%20copia.mp3",
-      "titolo": "L’emozione non ha voce copia",
+      "titolo": "L’emozione non ha voce ",
       "artista": "Adriano Celentano "
     },
     {
       "src": "media/musica/mzaf_777068315152543305.plus.aac.ep.m4a",
-      "titolo": "Mzaf 777068315152543305.plus.aac.ep",
-      "artista": ""
+      "titolo": "una canzone per te.. non te l'aspettavi eh",
+      "artista": "Vasco Rossi"
     }
   ]
 };
