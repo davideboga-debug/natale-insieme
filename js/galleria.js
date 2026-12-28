@@ -29,6 +29,12 @@ window.GALLERIA = {
       "titolo": "10645787 0c75 4e11 a5de f41fbadfe3bb",
       "didascalia": "",
       "data": ""
+    },
+    {
+      "src": "media/foto/10645787-0c75-4e11-a5de-f41fbadfe3bb%20%282%29.JPG",
+      "titolo": "10645787 0c75 4e11 a5de f41fbadfe3bb (2)",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
