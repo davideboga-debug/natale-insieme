@@ -9,16 +9,16 @@ window.CONTENUTI = {
   "nomeLei": "Laura",
   "anno": "Natale 2026",
   "dataHero": "Buon Natale 2026",
-  "titoloScript": "I nostri ultimi",
+  "titoloScript": "I nostri splendidi",
   "titoloGrande": "mesi assieme",
   "fraseHero": "Sei stupenda in tutto.",
   "lettera": {
-    "titolo": "C'era una volta, una coppietta tanto tanto carina..",
-    "testo": "Questo piccolo angolo di internet esiste solo per te. \nDopo la canzone che mi hai cantato volevo fare qualcosa di simile, ma io non sono in grado per ora di farlo, ma quello che so fare è questo. dunque spero ti possa aver fatto felice.\nAlza il volume, beviti una cioccolata calda, ed esplora i nostri momenti.\nTi amo",
+    "titolo": "C'era una volta, una coppietta tanto tanto tanto carina..",
+    "testo": "Questo piccolo angolo di internet esiste solo per te!\nDopo la canzone che mi hai cantato, volevo fare qualcosa di simile, ma io non sono in grado di farlo con le mie attuali doti, sogno un giorno di avere il modo di farlo, ma quello che so fare è questo. \ndunque spero ti possa aver fatto felice.\nAlza il volume, beviti una cioccolata calda, ed esplora i nostri momenti.\nTi amo",
     "firma": "Con amore, Davide Boga"
   },
   "galleria": {
-    "occhiello": "ATNM MZSZKD.",
+    "occhiello": "ATNM MZSZKD. (25)",
     "titolo": "I nostri momenti",
     "intro": "Foto, video e piccoli istanti da riguardare tutte le volte che vuoi....."
   },
