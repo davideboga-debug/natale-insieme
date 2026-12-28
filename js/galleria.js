@@ -209,6 +209,12 @@ window.GALLERIA = {
       "titolo": "20261208 131201",
       "didascalia": "",
       "data": ""
+    },
+    {
+      "src": "media/foto/20261213_164336.jpg",
+      "titolo": "20261213 164336",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
