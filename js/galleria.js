@@ -70,11 +70,6 @@ window.GALLERIA = {
       "src": "media/musica/Adriano%20Celentano%20-%20L%E2%80%99emozione%20non%20ha%20voce%20copia.mp3",
       "titolo": "L’emozione non ha voce copia",
       "artista": "Adriano Celentano "
-    },
-    {
-      "src": "media/musica/jingle-bells.wav",
-      "titolo": "Jingle Bells",
-      "artista": "Carillon"
     }
   ]
 };
