@@ -11,6 +11,12 @@ window.GALLERIA = {
       "titolo": "prontooo",
       "didascalia": "che ci fumavamo?",
       "data": "27/09/26"
+    },
+    {
+      "src": "media/foto/3513bd66-a28e-47b7-a08a-c69776e0fb68.JPG",
+      "titolo": "3513bd66 a28e 47b7 a08a c69776e0fb68",
+      "didascalia": "",
+      "data": ""
     }
   ],
   "video": [
