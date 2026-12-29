@@ -228,6 +228,11 @@ window.GALLERIA = {
       "src": "media/musica/Dean%20Martin%20-%20Let%20It%20Snow%21%20Let%20It%20Snow%21%20Let%20It%20Snow%21.m4a",
       "titolo": "Let It Snow! Let It Snow! Let It Snow!",
       "artista": "Dean Martin "
+    },
+    {
+      "src": "media/musica/Claudio%20Baglioni%20-%20Mille%20giorni%20di%20te%20e%20di%20me.m4a",
+      "titolo": "Claudio Baglioni Mille giorni di te e di me",
+      "artista": ""
     }
   ]
 };
