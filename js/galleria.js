@@ -9,19 +9,19 @@ window.GALLERIA = {
     {
       "src": "media/foto/2080EA41-4C75-40B2-8294-2E783785A972.JPG",
       "titolo": "prontooo",
-      "didascalia": "che ci fumavamo?",
+      "didascalia": "che ci fumavamo?\nso che vorresti assomigliare allo sticker dell'uccellino di hangry birds, ma non mi sembra il caso..",
       "data": "27/08/26"
     },
     {
       "src": "media/foto/3513bd66-a28e-47b7-a08a-c69776e0fb68.JPG",
-      "titolo": "noi 2 al ritorno di devit",
+      "titolo": "noi 2 al ritorno di Devit",
       "didascalia": "DOBBIAMO ANCORA ASSAGGIARE I DOLCI CHE CI HA PORTATOOO",
       "data": "30/08/26"
     },
     {
       "src": "media/foto/5509af5c-9a19-40e3-ab7f-e4f861775b44.JPG",
       "titolo": "che carucci",
-      "didascalia": "",
+      "didascalia": "giornata speciale, amo condividere la mia vita con te",
       "data": "data ignota"
     },
     {
@@ -45,19 +45,19 @@ window.GALLERIA = {
     {
       "src": "media/foto/20260806_070347%281%29.jpg",
       "titolo": "Lauraaa finisci di fare la cacca, voglio dormire ",
-      "didascalia": "stella mi teneva compagnia almeno\n(che ricordi, la nostra prima dormita assieme)",
+      "didascalia": "stella mi teneva compagnia almeno\n(che ricordi, la nostra prima dormita assieme)\n(dopo quella a casa di Alex)",
       "data": "06/08/26"
     },
     {
       "src": "media/foto/10645787-0c75-4e11-a5de-f41fbadfe3bb%20%282%29.jpg",
       "titolo": "chi è più bella?",
-      "didascalia": "è come scegliere tra l'amore mio e l'altro amore mio",
+      "didascalia": "è come scegliere tra l'amore mio e l'altro amore mio.",
       "data": "data ignota"
     },
     {
       "src": "media/foto/20260826_235735.jpg",
-      "titolo": "alex e l'elo che quasi vomitano, che fichette che sono rispetto a noi",
-      "didascalia": "noi non abbiamo vomitato, ma forse ci sono andato vicino",
+      "titolo": "alex e l'elo che quasi vomitano, che fichette che sono rispetto a noi!!!",
+      "didascalia": "noi non abbiamo vomitato, ma.. ci sono andato vicino",
       "data": "26/08/26"
     },
     {
@@ -225,14 +225,14 @@ window.GALLERIA = {
       "artista": "Vasco Rossi"
     },
     {
+      "src": "media/musica/Claudio%20Baglioni%20-%20Mille%20giorni%20di%20te%20e%20di%20me.m4a",
+      "titolo": "Mille giorni di te e di me",
+      "artista": "Claudio Baglioni "
+    },
+    {
       "src": "media/musica/Dean%20Martin%20-%20Let%20It%20Snow%21%20Let%20It%20Snow%21%20Let%20It%20Snow%21.m4a",
       "titolo": "Let It Snow! Let It Snow! Let It Snow!",
       "artista": "Dean Martin "
-    },
-    {
-      "src": "media/musica/Claudio%20Baglioni%20-%20Mille%20giorni%20di%20te%20e%20di%20me.m4a",
-      "titolo": "Claudio Baglioni Mille giorni di te e di me",
-      "artista": ""
     }
   ]
 };
