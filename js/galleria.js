@@ -129,12 +129,12 @@ window.GALLERIA = {
     {
       "src": "media/foto/20261112_224921.jpg",
       "titolo": "che vittoria!!",
-      "didascalia": "Parlo di essermi messo con te, non dell'italia",
+      "didascalia": "Parlo di essermi messo con te, non dell'Italia!!!\nAltro che vincere un gratta e vinci.",
       "data": "12/11/26"
     },
     {
       "src": "media/foto/20261128_140514.jpg",
-      "titolo": "stella",
+      "titolo": "Stella",
       "didascalia": "no non c'è chissà che descrizione, è solo stella..",
       "data": "28/11/26"
     },
@@ -165,7 +165,7 @@ window.GALLERIA = {
     {
       "src": "media/foto/20261122_162208.jpg",
       "titolo": "ha il mio cognomeee",
-      "didascalia": "",
+      "didascalia": "che possa crescere felice per noi",
       "data": "22/11/26"
     },
     {
