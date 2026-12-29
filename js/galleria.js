@@ -183,7 +183,7 @@ window.GALLERIA = {
     {
       "src": "media/foto/20261207_164630%20%282%29.jpg",
       "titolo": "che arrampicatrice",
-      "didascalia": "mi sembravi uno stambecco",
+      "didascalia": "mi sembravi uno stambecco, che gambe, che culo, e che arrampicata!!!!!",
       "data": "07/12"
     },
     {
