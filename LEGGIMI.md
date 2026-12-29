@@ -7,6 +7,10 @@ Tutto è già pronto: devi solo aggiungere i tuoi ricordi e le tue canzoni.
 
 Doppio click su **`index.html`**: si apre nel browser e funziona anche senza internet.
 
+All'apertura compare una schermata con una scritta carina e il campo per la data speciale: bisogna scrivere **27/07/2026** per entrare. Si digitano solo i numeri: le barre `/` vengono inserite da sole. Una volta entrati, il sito ricorda il passaggio su quel dispositivo (per cambiare codice o spegnere questa schermata usa la sezione *Codice d'ingresso* nell'editor).
+
+> Nota: è un cancello romantico, non una protezione informatica: il codice è dentro i file pubblici del sito, quindi resta visibile a chi apre il codice sorgente. Va benissimo per una sorpresa, non per dati davvero segreti.
+
 ## 2. Modificare scritte, foto, video e musica (modo facile)
 
 Doppio click su **`Modifica il sito.command`**.
@@ -14,6 +18,7 @@ Doppio click su **`Modifica il sito.command`**.
 Si apre una finestra del Terminale (tienila aperta) e parte l'editor nel browser. Da lì puoi:
 
 - **cambiare tutte le scritte**: nomi, data, titolo della copertina, lettera, titoli della galleria, dedica finale, firma, scritta in fondo;
+- **cambiare il codice d'ingresso**: nella sezione *Codice d'ingresso* puoi modificare la data segreta, le scritte della schermata e anche spegnere il cancello;
 - **caricare le tue foto**: trascinale nella sezione *Foto* (anche HEIC da iPhone): vengono ottimizzate automaticamente in JPG leggero (max 1920 px);
 - **caricare i tuoi video**: trascinali nella sezione *Video* (MP4, MOV, WEBM): vengono convertiti automaticamente in MP4 H.264 720p più leggero;
 - **caricare le canzoni che vuoi**: trascinale nella sezione *Musica* (MP3, M4A, WAV, OGG, FLAC): i file pesanti diventano M4A più leggero;

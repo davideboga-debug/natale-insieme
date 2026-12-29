@@ -12,7 +12,14 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css?v=df0100bdc0">
+  <link rel="stylesheet" href="css/style.css?v=7ee448b58a">
+  <script>
+    (function () {
+      var sbloccato = false;
+      try { sbloccato = !!localStorage.getItem('natale-accesso-ok'); } catch (e) {}
+      if (!sbloccato) document.documentElement.classList.add('accesso-bloccato');
+    })();
+  </script>
 </head>
 <body>
 
@@ -32,6 +39,42 @@
   </svg>
 
   <canvas id="neve" aria-hidden="true"></canvas>
+
+  <!-- ================= ACCESSO ================= -->
+  <div class="accesso" id="accesso" role="dialog" aria-modal="true" aria-labelledby="accesso-titolo">
+    <div class="accesso__luci" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <form class="accesso__card" id="accesso-form" novalidate>
+      <div class="accesso__stella" aria-hidden="true">
+        <svg class="icona"><use href="#i-star"/></svg>
+      </div>
+      <p class="accesso__occhiello" id="accesso-occhiello">Un piccolo segreto</p>
+      <h2 class="accesso__titolo" id="accesso-titolo">C'è una data che apre il nostro Natale</h2>
+      <p class="accesso__testo" id="accesso-testo">Inserisci la nostra data speciale per entrare: da qui in poi è tutto per te.</p>
+      <label class="accesso__etichetta" for="accesso-codice">La nostra data</label>
+      <div class="accesso__campo" id="accesso-campo">
+        <input
+          type="text"
+          id="accesso-codice"
+          name="codice"
+          inputmode="numeric"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          maxlength="10"
+          placeholder="gg/mm/aaaa"
+          aria-describedby="accesso-errore"
+        >
+        <button type="submit" class="accesso__entra" id="accesso-entra">
+          <span>Entra</span>
+          <svg class="icona" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </div>
+      <p class="accesso__errore" id="accesso-errore" role="alert" hidden></p>
+      <p class="accesso__aiuto">Scrivi solo i numeri: le barre le mettiamo noi, come per una data.</p>
+    </form>
+  </div>
 
   <!-- ================= HERO ================= -->
   <header class="hero" id="inizio">
@@ -178,8 +221,8 @@
     <button type="button" class="lightbox__freccia lightbox__freccia--succ" id="lb-succ" aria-label="Successivo"><svg class="icona"><use href="#i-right"/></svg></button>
   </div>
 
-  <script src="js/contenuti.js?v=d34c6777f7"></script>
+  <script src="js/contenuti.js?v=bd29bed567"></script>
   <script src="js/galleria.js?v=16dc218fd0"></script>
-  <script src="js/app.js?v=6220613f00"></script>
+  <script src="js/app.js?v=fe3b873ce4"></script>
 </body>
 </html>

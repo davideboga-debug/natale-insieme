@@ -30,6 +30,11 @@
     set('hero-grande', C.titoloGrande || 'Natale');
     set('hero-frase', C.fraseHero || '');
 
+    const A = C.accesso || {};
+    set('accesso-occhiello', A.occhiello);
+    set('accesso-titolo', A.titolo);
+    set('accesso-testo', A.testo);
+
     const nomi = $('#hero-nomi');
     if (nomi) {
       nomi.innerHTML =
@@ -797,16 +802,178 @@
   }
 
   /* ------------------------------------------------------------
+     ACCESSO — cancello d'ingresso con la data speciale
+     ------------------------------------------------------------ */
+  const CHIAVE_ACCESSO = 'natale-accesso-ok';
+  let sitoAvviato = false;
+
+  function normalizzaCodice(valore) {
+    const cifre = String(valore == null ? '' : valore).replace(/\D/g, '');
+    if (cifre.length === 8) {
+      return cifre.slice(0, 2) + '/' + cifre.slice(2, 4) + '/' + cifre.slice(4);
+    }
+    return String(valore == null ? '' : valore).trim();
+  }
+
+  function formattaData(cifre) {
+    if (cifre.length <= 2) return cifre;
+    if (cifre.length <= 4) return cifre.slice(0, 2) + '/' + cifre.slice(2);
+    return cifre.slice(0, 2) + '/' + cifre.slice(2, 4) + '/' + cifre.slice(4);
+  }
+
+  function soloCifre(valore) {
+    return String(valore == null ? '' : valore).replace(/\D/g, '').slice(0, 8);
+  }
+
+  function inizializzaAccesso() {
+    const A = C.accesso || {};
+    const codiceGiusto = normalizzaCodice(A.codice);
+    const attivo = A.attivo !== false && codiceGiusto !== '';
+    const html = document.documentElement;
+    const overlay = $('#accesso');
+    const form = $('#accesso-form');
+    const input = $('#accesso-codice');
+    const campo = $('#accesso-campo');
+    const errore = $('#accesso-errore');
+
+    const daBloccare = [$('.hero'), $('main'), $('.footer'), $('#player'), $('#lightbox')].filter(Boolean);
+    daBloccare.forEach((el) => el.setAttribute('inert', ''));
+
+    function avviaSito() {
+      if (sitoAvviato) return;
+      sitoAvviato = true;
+      inizializzaLightbox();
+      costruisciGalleria();
+      inizializzaFiltri();
+      inizializzaMusica();
+      inizializzaNeve();
+      inizializzaRivelazioni();
+    }
+
+    if (!attivo || !overlay || !form || !input || !campo || !errore) {
+      html.classList.remove('accesso-bloccato');
+      daBloccare.forEach((el) => el.removeAttribute('inert'));
+      if (overlay) {
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.hidden = true;
+      }
+      avviaSito();
+      return;
+    }
+
+    let salvato = null;
+    try { salvato = localStorage.getItem(CHIAVE_ACCESSO); } catch (e) { salvato = null; }
+    if (salvato && normalizzaCodice(decodeURIComponent(salvato)) === codiceGiusto) {
+      html.classList.remove('accesso-bloccato');
+      daBloccare.forEach((el) => el.removeAttribute('inert'));
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.hidden = true;
+      avviaSito();
+      return;
+    }
+
+    /* Da qui in poi il sito resta bloccato finché non si inserisce la data. */
+    overlay.hidden = false;
+    html.classList.add('accesso-bloccato');
+    overlay.removeAttribute('aria-hidden');
+
+    let timerScossa = null;
+
+    function messaggioErrore(testo) {
+      errore.textContent = testo || A.errore || 'Mmm... non è questa. Riprova!';
+      errore.hidden = false;
+      campo.classList.remove('scossa');
+      void campo.offsetWidth;
+      campo.classList.add('scossa');
+      clearTimeout(timerScossa);
+      timerScossa = setTimeout(() => campo.classList.remove('scossa'), 500);
+      input.setAttribute('aria-invalid', 'true');
+    }
+
+    function sblocca() {
+      try {
+        localStorage.setItem(CHIAVE_ACCESSO, encodeURIComponent(codiceGiusto));
+      } catch (e) { /* niente memoria: chiederà di nuovo il codice */ }
+      errore.hidden = true;
+      input.removeAttribute('aria-invalid');
+      input.blur();
+      daBloccare.forEach((el) => el.removeAttribute('inert'));
+      overlay.setAttribute('aria-hidden', 'true');
+      html.classList.remove('accesso-bloccato');
+      setTimeout(() => { overlay.hidden = true; }, 700);
+      avviaSito();
+    }
+
+    function posDopoCifre(testo, quante) {
+      let viste = 0;
+      let pos = 0;
+      while (pos < testo.length && viste < quante) {
+        if (/\d/.test(testo[pos])) viste += 1;
+        pos += 1;
+      }
+      return pos;
+    }
+
+    input.addEventListener('input', () => {
+      const grezzo = input.value;
+      const caret = input.selectionStart == null ? grezzo.length : input.selectionStart;
+      const cifrePrima = grezzo.slice(0, caret).replace(/\D/g, '').length;
+      const cifre = soloCifre(grezzo);
+      const formattato = formattaData(cifre);
+
+      input.value = formattato;
+      const posizione = posDopoCifre(formattato, Math.min(cifrePrima, cifre.length));
+      input.setSelectionRange(posizione, posizione);
+
+      errore.hidden = true;
+      input.removeAttribute('aria-invalid');
+
+      if (cifre.length === 8) {
+        if (normalizzaCodice(formattato) === codiceGiusto) sblocca();
+        else messaggioErrore();
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'Backspace') return;
+      if (input.selectionStart !== input.selectionEnd) return;
+      const pos = input.selectionStart;
+      if (pos !== 3 && pos !== 6) return;
+      e.preventDefault();
+      const cifre = soloCifre(input.value);
+      const indice = pos === 3 ? 1 : 3;
+      const nuove = cifre.slice(0, indice) + cifre.slice(indice + 1);
+      const formattato = formattaData(nuove);
+      input.value = formattato;
+      const nuovaPos = Math.min(formattato.length, pos - 2);
+      input.setSelectionRange(nuovaPos, nuovaPos);
+      errore.hidden = true;
+      input.removeAttribute('aria-invalid');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (soloCifre(input.value).length < 8) {
+        messaggioErrore('Scrivi la data completa: gg/mm/aaaa.');
+        input.focus();
+        return;
+      }
+      if (normalizzaCodice(input.value) === codiceGiusto) sblocca();
+      else messaggioErrore();
+    });
+
+    /* Su computer col mouse il cursore è già pronto; su iPad niente tastiera a sorpresa. */
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      setTimeout(() => { if (html.classList.contains('accesso-bloccato')) input.focus(); }, 450);
+    }
+  }
+
+  /* ------------------------------------------------------------
      AVVIO
      ------------------------------------------------------------ */
   function avvia() {
     applicaTesti();
-    inizializzaLightbox();
-    costruisciGalleria();
-    inizializzaFiltri();
-    inizializzaMusica();
-    inizializzaNeve();
-    inizializzaRivelazioni();
+    inizializzaAccesso();
   }
 
   if (document.readyState === 'loading') {

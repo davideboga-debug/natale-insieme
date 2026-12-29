@@ -308,10 +308,31 @@ def pubblica_online(messaggio="Aggiorno il sito"):
             return {"ok": False, "messaggio": str(e)}
 
 
+def normalizza_accesso(contenuti):
+    """Sistema il codice d'accesso nella forma gg/mm/aaaa."""
+    accesso = contenuti.get("accesso")
+    if not isinstance(accesso, dict):
+        return
+    codice = str(accesso.get("codice") or "").strip()
+    cifre = re.sub(r"\D", "", codice)
+    if len(cifre) == 8:
+        accesso["codice"] = f"{cifre[:2]}/{cifre[2:4]}/{cifre[4:]}"
+    else:
+        accesso["codice"] = codice
+    accesso["attivo"] = accesso.get("attivo", True) is not False
+    for chiave in ("occhiello", "titolo", "testo", "errore"):
+        if accesso.get(chiave) is None:
+            accesso[chiave] = ""
+        else:
+            accesso[chiave] = str(accesso[chiave])
+
+
 def salva_configurazione(payload):
     contenuti = payload.get("contenuti")
     if not isinstance(contenuti, dict):
         raise ValueError("Testi mancanti o non validi.")
+
+    normalizza_accesso(contenuti)
 
     with BLOCCO:
         with open(aggiorna.CONTENUTI_JSON_PATH, "w", encoding="utf-8") as f:

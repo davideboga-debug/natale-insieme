@@ -236,6 +236,7 @@
       cursor: pointer;
     }
     .interruttore input { width: 18px; height: 18px; accent-color: #a82a35; }
+    .interruttori + .griglia-campi { margin-top: .9rem; }
 
     /* ---------- caricamento file ---------- */
     .zona {
@@ -506,6 +507,23 @@
             ${campoTesto('c-titoloScript', 'Titolo — prima riga (corsivo)', 'titoloScript')}
             ${campoTesto('c-titoloGrande', 'Titolo — seconda riga (maiuscolo)', 'titoloGrande')}
             ${campoTesto('c-fraseHero', 'Frase sotto i nomi', 'fraseHero', { largo: true })}
+          </div>
+        </section>
+
+        <section class="pannello">
+          <div class="pannello__testata">
+            <h2>Codice d'ingresso</h2>
+            <p>La schermata che compare appena si apre il sito: per entrare bisogna scrivere la data speciale. Nel campo data le barre si inseriscono da sole mentre si digitano i numeri.</p>
+          </div>
+          <div class="interruttori">
+            <label class="interruttore"><input type="checkbox" data-campo="accesso.attivo" ${(c.accesso && c.accesso.attivo === false) ? '' : 'checked'}> Chiedi la data speciale per entrare</label>
+          </div>
+          <div class="griglia-campi">
+            ${campoTesto('c-accesso-codice', 'Data d\'accesso (formato gg/mm/aaaa)', 'accesso.codice', { aiuto: 'Per esempio 27/07/2026. Nel sito si scrivono solo i numeri: le barre compaiono da sole.' })}
+            ${campoTesto('c-accesso-occhiello', 'Scritta piccola in alto', 'accesso.occhiello')}
+            ${campoTesto('c-accesso-titolo', 'Titolo della schermata', 'accesso.titolo', { largo: true })}
+            ${campoTesto('c-accesso-testo', 'Frase sotto il titolo', 'accesso.testo', { largo: true, multiriga: true, righe: 2 })}
+            ${campoTesto('c-accesso-errore', 'Messaggio se la data è sbagliata', 'accesso.errore', { largo: true })}
           </div>
         </section>
 

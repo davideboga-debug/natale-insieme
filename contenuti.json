@@ -6,6 +6,14 @@
   "titoloScript": "I nostri splendidi",
   "titoloGrande": "mesi assieme",
   "fraseHero": "Sei stupenda in tutto.",
+  "accesso": {
+    "attivo": true,
+    "codice": "27/07/2026",
+    "occhiello": "Un piccolo segreto",
+    "titolo": "C'è una data che apre il nostro Natale",
+    "testo": "Inserisci la nostra data speciale per entrare: da qui in poi è tutto per te.",
+    "errore": "Mmm... non è questa. Riprova con la nostra data speciale!"
+  },
   "lettera": {
     "titolo": "C'era una volta, una coppietta tanto tanto tanto carina..",
     "testo": "Questo piccolo angolo di internet esiste solo per te!\nDopo la canzone che mi hai cantato, volevo fare qualcosa di simile, ma io non sono in grado di farlo con le mie attuali doti, sogno un giorno di avere il modo di farlo, ma quello che so fare è questo. \ndunque spero ti possa aver fatto felice.\nAlza il volume, beviti una cioccolata calda, ed esplora i nostri momenti.\nTi amo",
